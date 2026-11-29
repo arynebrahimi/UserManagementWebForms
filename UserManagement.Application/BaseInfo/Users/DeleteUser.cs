@@ -2,6 +2,7 @@
 using System.Linq;
 using UserManagement.Application.Interfaces;
 using UserManagement.Domain.Entities;
+using UserManagement.Application.Exceptions;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
@@ -23,7 +24,7 @@ namespace UserManagement.Application.BaseInfo.Users
                 .SingleOrDefault();
 
             if (user == null)
-                throw new Exception("User not found.");
+                throw new UserManagementException("User not found.");
 
             _db.DeleteById<User>(id);
             _db.DeleteById<Person>(user.PersonId);

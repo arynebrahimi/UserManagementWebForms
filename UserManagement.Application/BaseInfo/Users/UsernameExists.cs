@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using UserManagement.Application.Extensions;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
@@ -13,7 +14,7 @@ namespace UserManagement.Application.BaseInfo.Users
 
         public bool Exists(string username, int id = 0)
         {
-            username = username.Trim();
+            username = username.ToSafeTrim();
 
             return _searchUsers.Execute(
                 new ISearchUsers.Request

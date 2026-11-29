@@ -2,6 +2,7 @@
 using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 
 namespace UserManagement.WebForms
 {
@@ -25,6 +26,7 @@ namespace UserManagement.WebForms
             if (Session["UserName"] == null)
             {
                 Response.Redirect("Login.aspx");
+                return;
             }
         }
 
@@ -57,7 +59,7 @@ namespace UserManagement.WebForms
         {
             if (!int.TryParse(hfId.Value, out int id))
             {
-                Response.Write("Invalid user ID.");
+                lblMessage.Text = "Invalid user ID.";
                 return;
             }
 
@@ -74,11 +76,10 @@ namespace UserManagement.WebForms
                 _updateUser.Update(request);
 
                 Response.Redirect("Users.aspx");
-                return;
             }
-            catch (Exception ex)
+            catch (UserManagementException ex)
             {
-                Response.Write(ex.Message);
+                lblMessage.Text = ex.Message;
             }
         }
     }

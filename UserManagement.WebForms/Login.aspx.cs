@@ -1,7 +1,9 @@
-﻿using System;
+﻿
+using System;
 using System.Web.UI;
+using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.BaseInfo.Users.Interfaces;
+using UserManagement.Application.Exceptions;
 
 namespace UserManagement.WebForms
 {
@@ -26,14 +28,13 @@ namespace UserManagement.WebForms
             {
                 _authenticateUser.Authenticate(request, out string authUsername);
 
-                Session["UserName"] = request.UserName;
+                Session["UserName"] = authUsername;
 
                 Response.Redirect("Users.aspx");
-                return;
             }
-            catch (Exception ex)
+            catch (UserManagementException ex)
             {
-                Response.Write(ex.Message);
+                lblMessage.Text = ex.Message;
             }
         }
     }

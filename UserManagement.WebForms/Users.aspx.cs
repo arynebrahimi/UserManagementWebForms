@@ -4,46 +4,15 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 
 namespace UserManagement.WebForms
 {
     public partial class Users : Page
     {
-        private const int PageSize = 10;
+        public IGetAllUsers GetAllUsers { get; set; }
 
-        private readonly IGetAllUsers _getAllUsers;
-        private readonly IDeleteUser _deleteUser;
-
-        public Users()
-            : this(
-                (IGetAllUsers)HttpRuntime.WebObjectActivator.GetService(
-                    typeof(IGetAllUsers)),
-                (IDeleteUser)HttpRuntime.WebObjectActivator.GetService(
-                    typeof(IDeleteUser)))
-        {
-        }
-
-        public Users(
-            IGetAllUsers getAllUsers,
-            IDeleteUser deleteUser)
-        {
-            _getAllUsers = getAllUsers;
-            _deleteUser = deleteUser;
-        }
-
-        private int CurrentPage
-        {
-            get
-            {
-                return ViewState["PageNumber"] == null
-                    ? 1
-                    : (int)ViewState["PageNumber"];
-            }
-            set
-            {
-                ViewState["PageNumber"] = value;
-            }
-        }
+        public IDeleteUser DeleteUser { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,6 +22,14 @@ namespace UserManagement.WebForms
                 return;
             }
 
+            GetAllUsers = (IGetAllUsers)
+                HttpRuntime.WebObjectActivator.GetService(
+                    typeof(IGetAllUsers));
+
+            DeleteUser = (IDeleteUser)
+                HttpRuntime.WebObjectActivator.GetService(
+                    typeof(IDeleteUser));
+
             if (!IsPostBack)
                 LoadUsers();
         }
@@ -61,69 +38,52 @@ namespace UserManagement.WebForms
         {
             var request = new UserSearchDto
             {
-                Keyword = txtSearch.Text.Trim(),
-                PageNumber = CurrentPage
+                Keyword = txtSearch.Text.Trim()
             };
 
-            int count = _getAllUsers.GetCount(request);
-
-            int totalPages = Math.Max(
-                1,
-                (int)Math.Ceiling((double)count / PageSize));
-
-            if (CurrentPage > totalPages)
-                CurrentPage = totalPages;
-
-            request.PageNumber = CurrentPage;
-
-            gvUsers.DataSource = _getAllUsers.GetAll(request);
+            gvUsers.DataSource = GetAllUsers.GetAll(request);
             gvUsers.DataBind();
+        }
 
-            lblPageInfo.Text = "Page " + CurrentPage +
-                               " of " + totalPages;
-
-            btnPrevious.Enabled = CurrentPage > 1;
-            btnNext.Enabled = CurrentPage < totalPages;
+        protected void gvUsers_PageIndexChanging(
+            object sender,
+            GridViewPageEventArgs e)
+        {
+            gvUsers.PageIndex = e.NewPageIndex;
+            LoadUsers();
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            CurrentPage = 1;
+            gvUsers.PageIndex = 0;
             LoadUsers();
         }
 
         protected void btnShowAll_Click(object sender, EventArgs e)
         {
             txtSearch.Text = "";
-            CurrentPage = 1;
-            LoadUsers();
-        }
-
-        protected void btnPrevious_Click(object sender, EventArgs e)
-        {
-            if (CurrentPage > 1)
-                CurrentPage--;
-
-            LoadUsers();
-        }
-
-        protected void btnNext_Click(object sender, EventArgs e)
-        {
-            CurrentPage++;
+            gvUsers.PageIndex = 0;
             LoadUsers();
         }
 
         protected void gvUsers_RowCommand(
-            object sender,
-            GridViewCommandEventArgs e)
+         object sender,
+         GridViewCommandEventArgs e)
         {
             if (e.CommandName == "DeleteUser")
             {
-                int id = Convert.ToInt32(e.CommandArgument);
+                try
+                {
+                    int id = Convert.ToInt32(e.CommandArgument);
 
-                _deleteUser.Delete(id);
+                    DeleteUser.Delete(id);
 
-                LoadUsers();
+                    LoadUsers();
+                }
+                catch (UserManagementException ex)
+                {
+                   
+                }
             }
         }
 

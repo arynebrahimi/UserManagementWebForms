@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Linq;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.BaseInfo.Users.Interfaces;
+using UserManagement.Application.Exceptions;
+using UserManagement.Application.Extensions;
 
-namespace UserManagement.Application.BaseInfo.Users.Services
+namespace UserManagement.Application.BaseInfo.Users
 {
     public class AuthenticateUser : IAuthenticateUser
     {
@@ -22,10 +23,11 @@ namespace UserManagement.Application.BaseInfo.Users.Services
             if (string.IsNullOrWhiteSpace(request.UserName) ||
                 string.IsNullOrWhiteSpace(request.Password))
             {
-                throw new Exception("Please enter username and password.");
+                throw new UserManagementException(
+                    "Please enter username and password.");
             }
 
-            var username = request.UserName.Trim();
+            string username = request.UserName.ToSafeTrim();
 
             bool isValid = _searchUsers.Execute(
                 new ISearchUsers.Request
@@ -36,9 +38,11 @@ namespace UserManagement.Application.BaseInfo.Users.Services
                           u.Password == request.Password);
 
             if (!isValid)
-                throw new Exception("Invalid username or password.");
+                throw new UserManagementException(
+                    "Invalid username or password.");
 
             authUsername = username;
+
             return true;
         }
     }

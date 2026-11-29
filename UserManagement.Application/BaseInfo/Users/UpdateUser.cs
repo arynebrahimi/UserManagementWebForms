@@ -3,6 +3,8 @@ using System.Linq;
 using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Interfaces;
+using UserManagement.Application.Exceptions;
+using UserManagement.Application.Extensions;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
@@ -34,7 +36,8 @@ namespace UserManagement.Application.BaseInfo.Users
                 string.IsNullOrWhiteSpace(request.FullName) ||
                 string.IsNullOrWhiteSpace(request.Email))
             {
-                throw new Exception("Please fill in all fields.");
+                throw new UserManagementException(
+                    "Please fill in all fields.");
             }
 
             var user = _searchUsers.Execute(
@@ -42,23 +45,24 @@ namespace UserManagement.Application.BaseInfo.Users
                 .SingleOrDefault();
 
             if (user == null)
-                throw new Exception("User not found.");
+                throw new UserManagementException("User not found.");
 
             var person = _searchPersons.Respond(
                 new ISearchPersons.Request { Id = user.PersonId })
                 .SingleOrDefault();
 
             if (person == null)
-                throw new Exception("Person not found.");
+                throw new UserManagementException("Person not found.");
 
-            string username = request.UserName.Trim();
+            string username = request.UserName.ToSafeTrim();
 
             if (_usernameExists.Exists(username, request.Id))
-                throw new Exception("This username is already used by another user.");
+                throw new UserManagementException(
+                    "This username is already used by another user.");
 
             user.UserName = username;
-            person.FullName = request.FullName.Trim();
-            person.Email = request.Email.Trim();
+            person.FullName = request.FullName.ToSafeTrim();
+            person.Email = request.Email.ToSafeTrim();
 
             _db.Update(user);
             _db.Update(person);

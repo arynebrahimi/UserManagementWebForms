@@ -1,10 +1,11 @@
 ﻿using System;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Interfaces;
-using UserManagement.Application.BaseInfo.Users.Interfaces;
 using UserManagement.Domain.Entities;
+using UserManagement.Application.Exceptions;
+using UserManagement.Application.Extensions;
 
-namespace UserManagement.Application.BaseInfo.Users.Services
+namespace UserManagement.Application.BaseInfo.Users
 {
     public class AddUser : IAddUser
     {
@@ -29,13 +30,15 @@ namespace UserManagement.Application.BaseInfo.Users.Services
                 string.IsNullOrWhiteSpace(request.FullName) ||
                 string.IsNullOrWhiteSpace(request.Email))
             {
-                throw new Exception("Please fill in all fields.");
+                throw new UserManagementException(
+                    "Please fill in all fields.");
             }
 
-            string username = request.UserName.Trim();
+            string username = request.UserName.ToSafeTrim();
 
             if (_usernameExists.Exists(username))
-                throw new Exception("Username already exists.");
+                throw new UserManagementException(
+                    "Username already exists.");
 
             user = new User
             {
@@ -45,8 +48,8 @@ namespace UserManagement.Application.BaseInfo.Users.Services
                 CreatedAt = DateTime.UtcNow,
                 Person = new Person
                 {
-                    FullName = request.FullName.Trim(),
-                    Email = request.Email.Trim()
+                    FullName = request.FullName.ToSafeTrim(),
+                    Email = request.Email.ToSafeTrim()
                 }
             };
 

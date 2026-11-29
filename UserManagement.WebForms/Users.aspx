@@ -1,4 +1,5 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true"
+﻿
+<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Users.aspx.cs"
     Inherits="UserManagement.WebForms.Users" %>
 
@@ -43,6 +44,9 @@
             CssClass="users-table"
             AutoGenerateColumns="False"
             DataKeyNames="Id"
+            AllowPaging="True"
+            PageSize="10"
+            OnPageIndexChanging="gvUsers_PageIndexChanging"
             OnRowCommand="gvUsers_RowCommand">
 
             <Columns>
@@ -88,21 +92,6 @@
             </Columns>
 
         </asp:GridView>
-
-        <br />
-
-        <asp:Button ID="btnPrevious" runat="server"
-            Text="Previous"
-            OnClick="btnPrevious_Click"
-            Enabled="False" />
-
-        <asp:Label ID="lblPageInfo" runat="server"
-            Text="Page 1 of 1" />
-
-        <asp:Button ID="btnNext" runat="server"
-            Text="Next"
-            OnClick="btnNext_Click"
-            Enabled="False" />
 
     </form>
 </body>
