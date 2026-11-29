@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.DTOs;
@@ -22,14 +21,12 @@ namespace UserManagement.Application.BaseInfo.Users
             if (request != null &&
                 !string.IsNullOrWhiteSpace(request.Keyword))
             {
-                string keyword = request.Keyword.Trim();
-
-                searchRequest.Username = keyword;
-
                 searchRequest.Person = new ISearchPersons.Request
                 {
-                    Keyword = keyword
+                    Keyword = request.Keyword.Trim()
                 };
+
+                searchRequest.Username = request.Keyword.Trim();
             }
 
             return _searchUsers.Execute(searchRequest)
