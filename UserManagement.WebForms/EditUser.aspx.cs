@@ -62,9 +62,9 @@ namespace UserManagement.WebForms
                 var request = new UpdateUserDto
                 {
                     Id = Convert.ToInt32(hfId.Value),
-                    UserName = txtUsername.Text,
-                    FullName = txtFullName.Text,
-                    Email = txtEmail.Text
+                    UserName = txtUsername.Text.Trim(),
+                    FullName = txtFullName.Text.Trim(),
+                    Email = txtEmail.Text.Trim()
                 };
 
                 _updateUser.Update(request);
@@ -74,6 +74,10 @@ namespace UserManagement.WebForms
             catch (UserManagementException ex)
             {
                 lblMessage.Text = ex.Message;
+            }
+            catch (FormatException)
+            {
+                lblMessage.Text = "Invalid user ID.";
             }
         }
     }
