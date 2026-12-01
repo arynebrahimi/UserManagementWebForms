@@ -14,6 +14,13 @@ namespace UserManagement.WebForms.DependencyInjection
 
         public object GetService(Type serviceType)
         {
+            if (typeof(Users).IsAssignableFrom(serviceType))
+            {
+                var page = Activator.CreateInstance(serviceType);
+
+                return _container.BuildUp(typeof(Users), page);
+            }
+
             return _container.Resolve(serviceType);
         }
     }

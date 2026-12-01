@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Web;
+using Unity;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using UserManagement.Application.BaseInfo.Users;
@@ -10,8 +10,12 @@ namespace UserManagement.WebForms
 {
     public partial class Users : Page
     {
+        private const int PageSize = 10;
+
+        [Dependency]
         public IGetAllUsers GetAllUsers { get; set; }
 
+        [Dependency]
         public IDeleteUser DeleteUser { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -22,14 +26,6 @@ namespace UserManagement.WebForms
                 return;
             }
 
-            GetAllUsers = (IGetAllUsers)
-                HttpRuntime.WebObjectActivator.GetService(
-                    typeof(IGetAllUsers));
-
-            DeleteUser = (IDeleteUser)
-                HttpRuntime.WebObjectActivator.GetService(
-                    typeof(IDeleteUser));
-
             if (!IsPostBack)
                 LoadUsers();
         }
@@ -38,8 +34,22 @@ namespace UserManagement.WebForms
         {
             var request = new UserSearchDto
             {
-                Keyword = txtSearch.Text.Trim()
+                Keyword = txtSearch.Text.Trim(),
+                PageNumber = gvUsers.PageIndex + 1,
+                PageSize = PageSize
             };
+
+            int count = GetAllUsers.GetCount(request);
+
+            int totalPages = (int)Math.Ceiling(
+                (double)count / PageSize);
+
+            if (totalPages > 0 && gvUsers.PageIndex >= totalPages)
+                gvUsers.PageIndex = totalPages - 1;
+
+            request.PageNumber = gvUsers.PageIndex + 1;
+
+            gvUsers.VirtualItemCount = count;
 
             gvUsers.DataSource = GetAllUsers.GetAll(request);
             gvUsers.DataBind();
@@ -67,8 +77,8 @@ namespace UserManagement.WebForms
         }
 
         protected void gvUsers_RowCommand(
-         object sender,
-         GridViewCommandEventArgs e)
+            object sender,
+            GridViewCommandEventArgs e)
         {
             if (e.CommandName == "DeleteUser")
             {
@@ -82,7 +92,6 @@ namespace UserManagement.WebForms
                 }
                 catch (UserManagementException ex)
                 {
-                   
                 }
             }
         }

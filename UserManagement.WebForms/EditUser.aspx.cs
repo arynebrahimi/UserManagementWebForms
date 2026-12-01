@@ -57,22 +57,16 @@ namespace UserManagement.WebForms
 
         protected void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(hfId.Value, out int id))
-            {
-                lblMessage.Text = "Invalid user ID.";
-                return;
-            }
-
-            var request = new UpdateUserDto
-            {
-                Id = id,
-                UserName = txtUsername.Text.Trim(),
-                FullName = txtFullName.Text.Trim(),
-                Email = txtEmail.Text.Trim()
-            };
-
             try
             {
+                var request = new UpdateUserDto
+                {
+                    Id = Convert.ToInt32(hfId.Value),
+                    UserName = txtUsername.Text,
+                    FullName = txtFullName.Text,
+                    Email = txtEmail.Text
+                };
+
                 _updateUser.Update(request);
 
                 Response.Redirect("Users.aspx");

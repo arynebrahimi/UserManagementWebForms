@@ -1,5 +1,4 @@
-﻿
-<%@ Page Language="C#" AutoEventWireup="true"
+﻿<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Users.aspx.cs"
     Inherits="UserManagement.WebForms.Users" %>
 
@@ -45,6 +44,7 @@
             AutoGenerateColumns="False"
             DataKeyNames="Id"
             AllowPaging="True"
+            AllowCustomPaging="True"
             PageSize="10"
             OnPageIndexChanging="gvUsers_PageIndexChanging"
             OnRowCommand="gvUsers_RowCommand">

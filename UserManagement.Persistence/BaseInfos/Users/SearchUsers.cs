@@ -24,14 +24,26 @@ namespace UserManagement.Persistence.BaseInfos.Users
             if (request.Id.HasValue)
                 users = users.Where(u => u.Id == request.Id.Value);
 
-            if (!string.IsNullOrWhiteSpace(request.Username))
-            {
-                string keyword = request.Username.Trim();
+            string usernameKeyword = request.Username;
+            string personKeyword = request.Person?.Keyword;
 
+            if (!string.IsNullOrWhiteSpace(usernameKeyword) ||
+                !string.IsNullOrWhiteSpace(personKeyword))
+            {
                 users = users.Where(u =>
-                    u.UserName.Contains(keyword) ||
-                    u.Person.FullName.Contains(keyword) ||
-                    u.Person.Email.Contains(keyword));
+                    (!string.IsNullOrEmpty(usernameKeyword) &&
+                     u.UserName.Contains(usernameKeyword)) ||
+
+                    (!string.IsNullOrEmpty(personKeyword) &&
+                     (u.Person.FullName.Contains(personKeyword) ||
+                      u.Person.Email.Contains(personKeyword))));
+            }
+
+            if (request.Person != null &&
+                request.Person.Id.HasValue)
+            {
+                users = users.Where(u =>
+                    u.PersonId == request.Person.Id.Value);
             }
 
             return users;

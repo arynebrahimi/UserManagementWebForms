@@ -14,23 +14,47 @@ namespace UserManagement.Application.BaseInfo.Users
             _searchUsers = searchUsers;
         }
 
-        public List<UserDto> GetAll(UserSearchDto request = null)
+        private ISearchUsers.Request CreateSearchRequest(
+            UserSearchDto request)
         {
             var searchRequest = new ISearchUsers.Request();
 
             if (request != null &&
                 !string.IsNullOrWhiteSpace(request.Keyword))
             {
+                string keyword = request.Keyword.Trim();
+
+                searchRequest.Username = keyword;
+
                 searchRequest.Person = new ISearchPersons.Request
                 {
-                    Keyword = request.Keyword.Trim()
+                    Keyword = keyword
                 };
-
-                searchRequest.Username = request.Keyword.Trim();
             }
 
-            return _searchUsers.Execute(searchRequest)
+            return searchRequest;
+        }
+
+        public int GetCount(UserSearchDto request = null)
+        {
+            return _searchUsers.Execute(
+                CreateSearchRequest(request)).Count();
+        }
+
+        public List<UserDto> GetAll(UserSearchDto request = null)
+        {
+            int pageNumber = request == null || request.PageNumber < 1
+                ? 1
+                : request.PageNumber;
+
+            int pageSize = request == null || request.PageSize < 1
+                ? 10
+                : request.PageSize;
+
+            return _searchUsers.Execute(CreateSearchRequest(request))
                 .OrderBy(u => u.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .Select(u => new UserDto
                 {
                     Id = u.Id,
