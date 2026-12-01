@@ -164,29 +164,29 @@ The application currently includes these pages:
 | `Users.aspx` | User list, search, pagination and delete action |
 | `EditUser.aspx` | Edit user and related person information |
 
-### Screenshots
 
-The banner above is an illustrative project graphic, not a capture of the running application. Add actual screenshots from your local application in this section when available.
+## Screenshots
 
-Suggested screenshot files:
+### Login Page
+<p align="center">
+  <img src="docs/images/login.png" alt="Login Page" width="75%">
+</p>
 
-```text
-docs/
-└── images/
-    ├── readme-banner.png
-    ├── login.png
-    ├── register.png
-    ├── users-list.png
-    └── edit-user.png
-```
+### Register Page
+<p align="center">
+  <img src="docs/images/register.png" alt="Register Page" width="75%">
+</p>
 
-After adding the screenshots, you can display them here:
+### Users Management
+<p align="center">
+  <img src="docs/images/users-list.png" alt="Users Management Page" width="100%">
+</p>
 
-```markdown
-![Login page](docs/images/login.png)
-![Register page](docs/images/register.png)
-![Users page](docs/images/users-list.png)
-![Edit user page](docs/images/edit-user.png)
+### Edit User
+<p align="center">
+  <img src="docs/images/edit-user.png" alt="Edit User Page" width="75%">
+</p>
+
 ```
 
 ## Project structure
