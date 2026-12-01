@@ -9,7 +9,7 @@
     <link href="Content/Site.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="users-page">
     <form id="form1" runat="server">
 
         <h2>Users List</h2>
