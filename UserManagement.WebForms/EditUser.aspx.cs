@@ -70,14 +70,16 @@ namespace UserManagement.WebForms
                 _updateUser.Update(request);
 
                 Response.Redirect("Users.aspx");
+
             }
             catch (UserManagementException ex)
             {
                 lblMessage.Text = ex.Message;
             }
-            catch (FormatException)
+            catch (Exception)
             {
-                lblMessage.Text = "Invalid user ID.";
+                lblMessage.Text = "An Unexpected Error Occured";
+
             }
         }
     }

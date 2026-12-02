@@ -2,9 +2,9 @@
 using System.Linq;
 using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Interfaces;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
+using UserManagement.Application.Interfaces;
 
 namespace UserManagement.Application.BaseInfo.Users
 {

@@ -1,7 +1,7 @@
 ﻿using System;
-using Unity;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
@@ -77,12 +77,12 @@ namespace UserManagement.WebForms
         }
 
         protected void gvUsers_RowCommand(
-            object sender,
-            GridViewCommandEventArgs e)
+        object sender,
+        GridViewCommandEventArgs e)
         {
-            if (e.CommandName == "DeleteUser")
+            try
             {
-                try
+                if (e.CommandName == "DeleteUser")
                 {
                     int id = Convert.ToInt32(e.CommandArgument);
 
@@ -90,9 +90,14 @@ namespace UserManagement.WebForms
 
                     LoadUsers();
                 }
-                catch (UserManagementException ex)
-                {
-                }
+            }
+            catch (UserManagementException ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+            catch (Exception)
+            {
+                lblMessage.Text = "An unexpected error occurred.";
             }
         }
 

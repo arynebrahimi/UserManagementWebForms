@@ -37,6 +37,9 @@
             OnClick="btnShowAll_Click" />
 
         <br />
+        <asp:Label ID="lblMessage" runat="server"
+            ForeColor="Red" />
+        <br />
         <br />
 
         <asp:GridView ID="gvUsers" runat="server"
@@ -79,6 +82,8 @@
                             NavigateUrl='<%# "EditUser.aspx?id=" + Eval("Id") %>' />
 
                         &nbsp;
+
+                       
 
                         <asp:LinkButton runat="server"
                             Text="Delete"

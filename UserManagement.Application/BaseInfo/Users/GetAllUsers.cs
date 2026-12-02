@@ -52,7 +52,7 @@ namespace UserManagement.Application.BaseInfo.Users
                 : request.PageSize;
 
             return _searchUsers.Execute(CreateSearchRequest(request))
-                .OrderBy(u=> u.Id)
+                .OrderBy(u => u.Id)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .Select(u => new UserDto

@@ -1,9 +1,9 @@
 ﻿using System;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Interfaces;
-using UserManagement.Domain.Entities;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
+using UserManagement.Application.Interfaces;
+using UserManagement.Domain.Entities;
 
 namespace UserManagement.Application.BaseInfo.Users
 {

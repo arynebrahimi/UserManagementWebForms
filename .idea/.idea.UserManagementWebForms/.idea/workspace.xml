@@ -15,17 +15,13 @@
   <component name="ChangeListManager">
     <list default="true" id="7a9370f3-5f8f-4892-801f-fa2095168bc1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.UserManagementWebForms/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.UserManagementWebForms/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/config/applicationhost.config" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/config/applicationhost.config" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/AddUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/AddUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/AuthenticateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/AuthenticateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/IAddUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/IAddUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/IAuthenticateUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/BaseInfo/Users/IAuthenticateUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Contact.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Contact.aspx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.Application/Exeptions/UserManagementExeption.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.Application/UserManagement.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/UserManagement.Application.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/About.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/About.aspx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Global.asax.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Global.asax.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Login.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Login.aspx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/EditUser.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/EditUser.aspx.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Register.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Register.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Users.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Users.aspx.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,12 +41,12 @@
     &quot;assignee&quot;: &quot;kihanfirozeye-rgb&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/arynebrahimi/UserManagementWebForms.git",
-    "accountId": "775a342a-916c-4dc3-acfd-796aad7a4334"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/arynebrahimi/UserManagementWebForms.git&quot;,
+    &quot;accountId&quot;: &quot;775a342a-916c-4dc3-acfd-796aad7a4334&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/.idea/config/applicationhost.config" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -64,28 +60,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.UserManagement.WebForms - IIS Express.executor": "Run",
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.UserManagement.WebForms - IIS Express.executor&quot;: &quot;Run&quot;,
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="UserManagement.WebForms - IIS Express" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />

@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="Entities\Person.cs" />
     <Compile Include="Entities\User.cs" />
+    <Compile Include="IEntity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />

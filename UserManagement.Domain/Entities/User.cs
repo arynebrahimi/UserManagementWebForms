@@ -2,7 +2,7 @@
 
 namespace UserManagement.Domain.Entities
 {
-    public class User
+    public class User : IEntity
     {
         public int Id { get; set; }
 
@@ -14,7 +14,7 @@ namespace UserManagement.Domain.Entities
 
         public DateTime CreatedAt { get; set; }
 
-        public  Person Person { get; set; }
-        public  int PersonId { get; set; }
+        public Person Person { get; set; }
+        public int PersonId { get; set; }
     }
 }

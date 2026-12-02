@@ -36,6 +36,11 @@ namespace UserManagement.WebForms
             {
                 lblMessage.Text = ex.Message;
             }
+            catch (Exception)
+            {
+                lblMessage.Text = "An Unexpected Error Occured";
+            }
         }
     }
 }
+

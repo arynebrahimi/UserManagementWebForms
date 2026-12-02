@@ -69,6 +69,15 @@ namespace UserManagement.WebForms
         protected global::System.Web.UI.WebControls.Button btnShowAll;
 
         /// <summary>
+        /// lblMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMessage;
+
+        /// <summary>
         /// gvUsers control.
         /// </summary>
         /// <remarks>
@@ -76,11 +85,5 @@ namespace UserManagement.WebForms
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvUsers;
-        //protected global::System.Web.UI.WebControls.Button btnPrevious;
-
-        //protected global::System.Web.UI.WebControls.Label lblPageInfo;
-
-        //protected global::System.Web.UI.WebControls.Button btnNext;
-        protected global::System.Web.UI.WebControls.PlaceHolder phPagination;
     }
 }

@@ -1,8 +1,7 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
+using UserManagement.Application.Exceptions;
 using UserManagement.Application.Interfaces;
 using UserManagement.Domain.Entities;
-using UserManagement.Application.Exceptions;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
