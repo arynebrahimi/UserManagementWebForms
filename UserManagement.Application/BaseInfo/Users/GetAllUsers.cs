@@ -60,6 +60,7 @@ namespace UserManagement.Application.BaseInfo.Users
                     Id = u.Id,
                     UserName = u.UserName,
                     Role = u.Role,
+                    CreatedAt = u.CreatedAt,
                     Person = new PersonDto
                     {
                         FullName = u.Person.FullName,

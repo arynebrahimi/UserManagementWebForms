@@ -5,6 +5,7 @@ using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
+using UserManagement.Application.Extensions;
 
 namespace UserManagement.WebForms
 {
@@ -28,6 +29,11 @@ namespace UserManagement.WebForms
 
             if (!IsPostBack)
                 LoadUsers();
+        }
+
+        protected string GetPersianDate(object value)
+        {
+            return Convert.ToDateTime(value).ToPersianDate();
         }
 
         private void LoadUsers()

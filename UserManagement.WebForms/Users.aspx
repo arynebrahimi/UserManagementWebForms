@@ -94,6 +94,12 @@
                     </ItemTemplate>
                 </asp:TemplateField>
 
+                <asp:TemplateField HeaderText="Registration Date">
+                    <ItemTemplate>
+                        <%# GetPersianDate(Eval("CreatedAt")) %>
+                    </ItemTemplate>
+                </asp:TemplateField>
+
             </Columns>
 
         </asp:GridView>

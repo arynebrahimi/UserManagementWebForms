@@ -49,6 +49,7 @@
     <Compile Include="BaseInfo\Users\AuthenticateUser.cs" />
     <Compile Include="DTOs\UserDTOs.cs" />
     <Compile Include="Exceptions\UserManagementException.cs" />
+    <Compile Include="Extensions\DateTimeExtensions.cs" />
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Interfaces\IDb.cs" />
     <Compile Include="BaseInfo\Users\IDeleteUser.cs" />
