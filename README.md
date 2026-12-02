@@ -167,6 +167,11 @@ The application currently includes these pages:
 
 ## Screenshots
 
+### Home Page
+<p align="center">
+   <img src="docs/images/home.png" alt="Home Page" width="75%">
+   </p>
+
 ### Login Page
 <p align="center">
   <img src="docs/images/login.png" alt="Login Page" width="75%">
