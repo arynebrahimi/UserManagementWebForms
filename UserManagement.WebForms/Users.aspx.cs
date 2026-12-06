@@ -4,8 +4,9 @@ using System.Web.UI.WebControls;
 using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
+using UserManagement.WebForms.Common;
+using UserManagement.Application.BaseInfo.Logs;
 
 namespace UserManagement.WebForms
 {
@@ -18,17 +19,27 @@ namespace UserManagement.WebForms
 
         [Dependency]
         public IDeleteUser DeleteUser { get; set; }
+        [Dependency]
+        public IGetAllLogs GetAllLogs { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserName"] == null)
+            string username = Session["UserName"] as string;
+
+            if (string.IsNullOrWhiteSpace(username))
             {
                 Response.Redirect("Login.aspx");
                 return;
             }
 
+            lnkLogs.Visible = false;
+
+            ErrorHandler.Execute(
+                () => lnkLogs.Visible = GetAllLogs.CanView(username),
+                message => lblMessage.Text = message);
+
             if (!IsPostBack)
-                LoadUsers();
+                ExecuteLoadUsers();
         }
 
         protected string GetPersianDate(object value)
@@ -36,11 +47,19 @@ namespace UserManagement.WebForms
             return Convert.ToDateTime(value).ToPersianDate();
         }
 
+        private void ExecuteLoadUsers()
+        {
+            ErrorHandler.Execute(
+                () => LoadUsers(),
+                message => lblMessage.Text = message
+            );
+        }
+
         private void LoadUsers()
         {
             var request = new UserSearchDto
             {
-                Keyword = txtSearch.Text.Trim(),
+                Keyword = txtSearch.GetValue(),
                 PageNumber = gvUsers.PageIndex + 1,
                 PageSize = PageSize
             };
@@ -66,45 +85,42 @@ namespace UserManagement.WebForms
             GridViewPageEventArgs e)
         {
             gvUsers.PageIndex = e.NewPageIndex;
-            LoadUsers();
+
+            ExecuteLoadUsers();
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             gvUsers.PageIndex = 0;
-            LoadUsers();
+
+            ExecuteLoadUsers();
         }
 
         protected void btnShowAll_Click(object sender, EventArgs e)
         {
-            txtSearch.Text = "";
+            txtSearch.SetValue("");
             gvUsers.PageIndex = 0;
-            LoadUsers();
+
+            ExecuteLoadUsers();
         }
 
         protected void gvUsers_RowCommand(
-        object sender,
-        GridViewCommandEventArgs e)
+            object sender,
+            GridViewCommandEventArgs e)
         {
-            try
-            {
-                if (e.CommandName == "DeleteUser")
-                {
-                    int id = Convert.ToInt32(e.CommandArgument);
+            if (e.CommandName != "DeleteUser")
+                return;
 
-                    DeleteUser.Delete(id);
+            ErrorHandler.Execute(() =>
+            {
+                int id = Convert.ToInt32(e.CommandArgument);
 
-                    LoadUsers();
-                }
-            }
-            catch (UserManagementException ex)
-            {
-                lblMessage.Text = ex.Message;
-            }
-            catch (Exception)
-            {
-                lblMessage.Text = "An unexpected error occurred.";
-            }
+                DeleteUser.Delete(id);
+
+                LoadUsers();
+
+            },
+            message => lblMessage.Text = message);
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)

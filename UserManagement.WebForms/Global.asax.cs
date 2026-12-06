@@ -10,6 +10,9 @@ using UserManagement.Persistence.BaseInfos.Persons;
 using UserManagement.Persistence.BaseInfos.Users;
 using UserManagement.Persistence.Data;
 using UserManagement.WebForms.DependencyInjection;
+using UserManagement.Application.BaseInfo.Logs;
+using UserManagement.Persistence.Services;
+using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
@@ -30,6 +33,11 @@ namespace UserManagement.WebForms
             container.RegisterType<IUpdateUser, UpdateUser>();
             container.RegisterType<IDeleteUser, DeleteUser>();
             container.RegisterType<IAuthenticateUser, AuthenticateUser>();
+            container.RegisterType<ILogService, LogService>();
+            container.RegisterType<IGetAllLogs, GetAllLogs>();
+
+            ErrorHandler.Initialize(
+                container.Resolve<ILogService>());
 
             HttpRuntime.WebObjectActivator =
                 new UnityServiceProvider(container);

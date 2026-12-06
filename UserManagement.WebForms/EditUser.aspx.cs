@@ -2,7 +2,7 @@
 using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Exceptions;
+using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
@@ -25,7 +25,8 @@ namespace UserManagement.WebForms
 
             if (Session["UserName"] == null)
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("Login.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
         }
@@ -34,53 +35,63 @@ namespace UserManagement.WebForms
         {
             if (!IsPostBack)
             {
-                if (!int.TryParse(Request.QueryString["id"], out int id))
-                {
-                    Response.Redirect("Users.aspx");
-                    return;
-                }
-
-                var user = _getUserById.GetById(id);
-
-                if (user == null || user.Person == null)
-                {
-                    Response.Redirect("Users.aspx");
-                    return;
-                }
-
-                hfId.Value = user.Id.ToString();
-                txtUsername.Text = user.UserName;
-                txtFullName.Text = user.Person.FullName;
-                txtEmail.Text = user.Person.Email;
+                ErrorHandler.Execute(
+                    () => LoadUser(),
+                    message => lblMessage.Text = message
+                );
             }
+        }
+
+        private void LoadUser()
+        {
+            if (!int.TryParse(Request.QueryString["id"], out int id))
+            {
+                RedirectToUsers();
+                return;
+            }
+
+            var user = _getUserById.GetById(id);
+
+            if (user == null || user.Person == null)
+            {
+                RedirectToUsers();
+                return;
+            }
+
+            hfId.Value = user.Id.ToString();
+
+            txtUsername.SetValue(user.UserName);
+            txtFullName.SetValue(user.Person.FullName);
+            txtEmail.SetValue(user.Person.Email);
         }
 
         protected void btnUpdate_Click(object sender, EventArgs e)
         {
-            try
+            if (!Page.IsValid)
+                return;
+
+            ErrorHandler.Execute(() =>
             {
                 var request = new UpdateUserDto
                 {
                     Id = Convert.ToInt32(hfId.Value),
-                    UserName = txtUsername.Text.Trim(),
-                    FullName = txtFullName.Text.Trim(),
-                    Email = txtEmail.Text.Trim()
+                    UserName = txtUsername.GetValue(),
+                    FullName = txtFullName.GetValue(),
+                    Email = txtEmail.GetValue()
                 };
 
                 _updateUser.Update(request);
 
-                Response.Redirect("Users.aspx");
+                RedirectToUsers();
 
-            }
-            catch (UserManagementException ex)
-            {
-                lblMessage.Text = ex.Message;
-            }
-            catch (Exception)
-            {
-                lblMessage.Text = "An Unexpected Error Occured";
+            },
+            message => lblMessage.Text = message);
+        }
 
-            }
+        private void RedirectToUsers()
+        {
+            Response.Redirect("Users.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

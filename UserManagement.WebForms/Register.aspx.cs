@@ -2,8 +2,8 @@
 using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Exceptions;
 using UserManagement.Domain.Entities;
+using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
@@ -16,36 +16,32 @@ namespace UserManagement.WebForms
             _addUser = addUser;
         }
 
+
         protected void btnRegister_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid)
                 return;
 
-            try
+            ErrorHandler.Execute(() =>
             {
                 var request = new RegisterUserDto
                 {
-                    UserName = txtUsername.Text.Trim(),
+                    UserName = txtUsername.GetValue(),
                     Password = txtPassword.Text,
-                    FullName = txtFullName.Text.Trim(),
-                    Email = txtEmail.Text.Trim()
+                    FullName = txtFullName.GetValue(),
+                    Email = txtEmail.GetValue()
                 };
 
                 _addUser.Add(request, out User user);
 
                 Session["UserName"] = user.UserName;
 
-                Response.Redirect("Users.aspx");
-            }
-            catch (UserManagementException ex)
-            {
-                lblMessage.Text = ex.Message;
-            }
+                Response.Redirect("Users.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
 
-            catch (Exception)
-            {
-                lblMessage.Text = "An Unexpected Error Occurred.";
-            }
+            },
+            message => lblMessage.Text = message);
         }
+
     }
 }

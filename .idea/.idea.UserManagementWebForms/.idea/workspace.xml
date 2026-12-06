@@ -15,13 +15,7 @@
   <component name="ChangeListManager">
     <list default="true" id="7a9370f3-5f8f-4892-801f-fa2095168bc1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.UserManagementWebForms/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.UserManagementWebForms/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/Exeptions/UserManagementExeption.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.Application/UserManagement.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.Application/UserManagement.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/About.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/About.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Default.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/EditUser.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/EditUser.aspx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Register.aspx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Register.aspx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserManagement.WebForms/Web.config" beforeDir="false" afterPath="$PROJECT_DIR$/UserManagement.WebForms/Web.config" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

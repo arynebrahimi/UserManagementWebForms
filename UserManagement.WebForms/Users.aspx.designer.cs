@@ -42,13 +42,22 @@ namespace UserManagement.WebForms
         protected global::System.Web.UI.WebControls.HyperLink lnkCreate;
 
         /// <summary>
+        /// lnkLogs control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkLogs;
+
+        /// <summary>
         /// txtSearch control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearch;
+        protected global::UserManagement.WebForms.Controls.TextBoxControl txtSearch;
 
         /// <summary>
         /// btnSearch control.

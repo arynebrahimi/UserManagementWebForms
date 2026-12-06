@@ -2,6 +2,10 @@
     CodeBehind="EditUser.aspx.cs"
     Inherits="UserManagement.WebForms.EditUser" %>
 
+<%@ Register Src="~/Controls/TextBoxControl.ascx"
+    TagPrefix="uc"
+    TagName="TextBoxControl" %>
+
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -16,21 +20,31 @@
         <asp:HiddenField ID="hfId" runat="server" />
 
         <p>Username</p>
-        <asp:TextBox ID="txtUsername" runat="server" />
+        <uc:TextBoxControl
+            ID="txtUsername"
+            runat="server" />
 
         <p>Full Name</p>
-        <asp:TextBox ID="txtFullName" runat="server" />
+        <uc:TextBoxControl
+            ID="txtFullName"
+            runat="server" />
 
         <p>Email</p>
-        <asp:TextBox ID="txtEmail" runat="server" />
+        <uc:TextBoxControl
+            ID="txtEmail"
+            runat="server"
+            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"
+            InvalidErrorMessage="Invalid email address" />
 
-        <br /><br />
+        <br />
+        <br />
 
         <asp:Button ID="btnUpdate" runat="server"
             Text="Update"
             OnClick="btnUpdate_Click" />
 
-        <br /><br />
+        <br />
+        <br />
 
         <asp:Label ID="lblMessage" runat="server" />
 

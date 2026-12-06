@@ -1,6 +1,9 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Register.aspx.cs"
     Inherits="UserManagement.WebForms.Register" %>
+<%@ Register Src="~/Controls/TextBoxControl.ascx"
+    TagPrefix="uc"
+    TagName="TextBoxControl" %>
 
 <!DOCTYPE html>
 <html>
@@ -14,8 +17,9 @@
         <h2>Register</h2>
 
         <div>
-            <label>Username</label>
-            <asp:TextBox ID="txtUsername" runat="server" />
+            <uc:TextBoxControl
+    ID="txtUsername"
+    runat="server" />
         </div>
 
         <div>
@@ -25,18 +29,25 @@
         </div>
 
         <div>
-            <label>Full Name</label>
-            <asp:TextBox ID="txtFullName" runat="server" />
+            <uc:TextBoxControl
+    ID="txtFullName"
+    runat="server" />
         </div>
 
         <div>
-            <label>Email</label>
-            <asp:TextBox ID="txtEmail" runat="server" />
-            <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtEmail"
-                ForeColor="Red" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"
-                Display="Dynamic" ErrorMessage="Invalid email address" />
-            <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="txtEmail"
-                ForeColor="Red" Display="Dynamic" ErrorMessage="Required" />
+            
+<div>
+    <label>Email</label>
+
+    <uc:TextBoxControl
+        ID="txtEmail"
+        runat="server"
+        IsRequired="true"
+        ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"
+        RequiredErrorMessage="Email is required"
+        InvalidErrorMessage="Invalid email address" />
+</div>
+
         </div>
 
         <br />

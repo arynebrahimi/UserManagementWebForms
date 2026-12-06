@@ -1,6 +1,9 @@
 ﻿<%@ Page Language="C#" Async="true" AutoEventWireup="true"
     CodeBehind="Login.aspx.cs"
     Inherits="UserManagement.WebForms.Login" %>
+<%@ Register Src="~/Controls/TextBoxControl.ascx"
+    TagPrefix="uc"
+    TagName="TextBoxControl" %>
 
 <!DOCTYPE html>
 <html>
@@ -14,8 +17,9 @@
     <h2>Login</h2>
 
     <p>Username</p>
-    <asp:TextBox Id="txtUsername" runat="server" />
-
+<uc:TextBoxControl
+    ID="txtUsername"
+    runat="server" />
     <p>Password</p>
     <asp:TextBox Id="txtPassword" runat="server"
         TextMode="Password" />

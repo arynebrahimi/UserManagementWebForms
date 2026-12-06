@@ -39,7 +39,7 @@ namespace UserManagement.WebForms
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUsername;
+        protected global::UserManagement.WebForms.Controls.TextBoxControl txtUsername;
 
         /// <summary>
         /// txtFullName control.
@@ -48,7 +48,7 @@ namespace UserManagement.WebForms
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFullName;
+        protected global::UserManagement.WebForms.Controls.TextBoxControl txtFullName;
 
         /// <summary>
         /// txtEmail control.
@@ -57,7 +57,7 @@ namespace UserManagement.WebForms
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtEmail;
+        protected global::UserManagement.WebForms.Controls.TextBoxControl txtEmail;
 
         /// <summary>
         /// btnUpdate control.

@@ -58,8 +58,13 @@
     <Compile Include="Migrations\202611241024063_InitialCreate.Designer.cs">
       <DependentUpon>202611241024063_InitialCreate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612060612378_AddLogs.cs" />
+    <Compile Include="Migrations\202612060612378_AddLogs.Designer.cs">
+      <DependentUpon>202612060612378_AddLogs.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\LogService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UserManagement.Application\UserManagement.Application.csproj">
@@ -78,6 +83,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\202611241024063_InitialCreate.resx">
       <DependentUpon>202611241024063_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612060612378_AddLogs.resx">
+      <DependentUpon>202612060612378_AddLogs.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

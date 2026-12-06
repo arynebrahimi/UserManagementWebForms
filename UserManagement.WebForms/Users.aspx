@@ -2,6 +2,10 @@
     CodeBehind="Users.aspx.cs"
     Inherits="UserManagement.WebForms.Users" %>
 
+<%@ Register Src="~/Controls/TextBoxControl.ascx"
+    TagPrefix="uc"
+    TagName="TextBoxControl" %>
+
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -21,12 +25,19 @@
         <asp:HyperLink ID="lnkCreate" runat="server"
             NavigateUrl="Register.aspx"
             Text="Add New User" />
+        <asp:HyperLink
+            ID="lnkLogs"
+            runat="server"
+            NavigateUrl="Logs.aspx"
+            Text="System Logs"
+            Visible="false"/>
 
         <br />
         <br />
 
-        <asp:TextBox ID="txtSearch" runat="server"
-            placeholder="Search by username, name or email" />
+        <uc:TextBoxControl
+            ID="txtSearch"
+            runat="server" />
 
         <asp:Button ID="btnSearch" runat="server"
             Text="Search"

@@ -37,7 +37,7 @@ body {
 }
 
     /* Login, Register and EditUser */
-    body:not(.users-page) form {
+    body:not(.users-page):not(.home-page) form {
         width: 100%;
         max-width: 470px;
         margin: 6vh auto;
@@ -432,7 +432,7 @@ input[type="hidden"] {
     width: 100%;
     max-width: 1450px;
     margin: auto;
-    padding: 35px 7%;
+    padding: 35px 5%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -477,7 +477,7 @@ input[type="hidden"] {
 
 .home-content {
     width: 100%;
-    max-width: 790px;
+    max-width: 1000px;
     margin: 65px auto;
     position: relative;
     z-index: 2;
@@ -668,7 +668,7 @@ input[type="hidden"] {
     }
 }
 
-/* Home Page - Responsive Fix */
+/* Home Page - Responsive Fix*/ 
 
 .home-page,
 .home-page * {
@@ -704,7 +704,7 @@ input[type="hidden"] {
         word-break: normal;
     }
 
-/* Tablet and Mobile */
+ /*Tablet and Mobile*/ 
 
 @media screen and (max-width: 768px) {
 
@@ -741,7 +741,7 @@ input[type="hidden"] {
     }
 }
 
-/* Small Mobile */
+ /*Small Mobile*/ 
 
 @media screen and (max-width: 400px) {
 

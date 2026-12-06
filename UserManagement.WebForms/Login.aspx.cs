@@ -1,9 +1,8 @@
-﻿
-using System;
+﻿using System;
 using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
-using UserManagement.Application.Exceptions;
+using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
@@ -16,31 +15,30 @@ namespace UserManagement.WebForms
             _authenticateUser = authenticateUser;
         }
 
+
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            var request = new LoginDto
+            ErrorHandler.Execute(() =>
             {
-                UserName = txtUsername.Text.Trim(),
-                Password = txtPassword.Text
-            };
+                var request = new LoginDto
+                {
+                    UserName = txtUsername.GetValue(),
+                    Password = txtPassword.Text
+                };
 
-            try
-            {
-                _authenticateUser.Authenticate(request, out string authUsername);
+                _authenticateUser.Authenticate(
+                    request,
+                    out string authUsername);
 
                 Session["UserName"] = authUsername;
 
-                Response.Redirect("Users.aspx");
-            }
-            catch (UserManagementException ex)
-            {
-                lblMessage.Text = ex.Message;
-            }
-            catch (Exception)
-            {
-                lblMessage.Text = "An Unexpected Error Occured";
-            }
+                Response.Redirect("Users.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+
+            },
+            message => lblMessage.Text = message);
         }
+
     }
 }
 
