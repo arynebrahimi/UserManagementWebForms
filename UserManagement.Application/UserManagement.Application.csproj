@@ -69,6 +69,7 @@
     <Compile Include="BaseInfo\Users\AddUser.cs" />
     <Compile Include="BaseInfo\Users\UpdateUser.cs" />
     <Compile Include="BaseInfo\Users\UsernameExists.cs" />
+    <Compile Include="Security\PasswordHasher.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UserManagement.Domain\UserManagement.Domain.csproj">

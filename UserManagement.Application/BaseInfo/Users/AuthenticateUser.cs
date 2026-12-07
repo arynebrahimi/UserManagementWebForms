@@ -3,19 +3,29 @@ using System.Linq;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
+using UserManagement.Application.Interfaces;
+using UserManagement.Application.Security;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
     public class AuthenticateUser : IAuthenticateUser
     {
-        private readonly ISearchUsers _searchUsers;
+        private const string HashPrefix = "PBKDF2-SHA256$";
 
-        public AuthenticateUser(ISearchUsers searchUsers)
+        private readonly ISearchUsers _searchUsers;
+        private readonly IDb _db;
+
+        public AuthenticateUser(
+            ISearchUsers searchUsers,
+            IDb db)
         {
             _searchUsers = searchUsers;
+            _db = db;
         }
 
-        public bool Authenticate(LoginDto request, out string authUsername)
+        public bool Authenticate(
+            LoginDto request,
+            out string authUsername)
         {
             if (request == null)
                 throw new ArgumentNullException(nameof(request));
@@ -29,13 +39,42 @@ namespace UserManagement.Application.BaseInfo.Users
 
             string username = request.UserName.ToSafeTrim();
 
-            bool isValid = _searchUsers.Execute(
+            var user = _searchUsers.Execute(
                 new ISearchUsers.Request
                 {
                     Username = username
                 })
-                .Any(u => u.UserName == username &&
-                          u.Password == request.Password);
+                .FirstOrDefault(u => u.UserName == username);
+
+            if (user == null)
+                throw new UserManagementException(
+                    "Invalid username or password.");
+
+            bool isHashed = user.Password != null &&
+                user.Password.StartsWith(
+                    HashPrefix, StringComparison.Ordinal);
+
+            bool isValid;
+
+            if (isHashed)
+            {
+                isValid = PasswordHasher.Verify(
+                    request.Password,
+                    user.Password);
+            }
+            else
+            {
+                isValid = user.Password == request.Password;
+
+                if (isValid)
+                {
+                    user.Password = PasswordHasher.Hash(
+                        request.Password);
+
+                    _db.Update(user);
+                    _db.SaveChanges();
+                }
+            }
 
             if (!isValid)
                 throw new UserManagementException(

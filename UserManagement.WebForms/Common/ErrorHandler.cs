@@ -67,9 +67,9 @@ namespace UserManagement.WebForms.Common
                 {
                     Level = level,
 
-                    Message = level == "Warning"
-                        ? "Business rule violation."
-                        : "Unexpected application error.",
+                    Message = exception is UserManagementException
+                     ? Limit(exception.Message, 2000)
+                     : "Unexpected application error.",
 
                     ExceptionType = Limit(
                         exception.GetType().FullName, 300),

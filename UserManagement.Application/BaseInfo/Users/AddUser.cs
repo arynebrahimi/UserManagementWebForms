@@ -3,7 +3,9 @@ using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
 using UserManagement.Application.Interfaces;
+using UserManagement.Application.Security;
 using UserManagement.Domain.Entities;
+
 
 namespace UserManagement.Application.BaseInfo.Users
 {
@@ -43,7 +45,7 @@ namespace UserManagement.Application.BaseInfo.Users
             user = new User
             {
                 UserName = username,
-                Password = request.Password,
+                Password = PasswordHasher.Hash(request.Password),
                 Role = "User",
                 CreatedAt = DateTime.UtcNow,
                 Person = new Person
