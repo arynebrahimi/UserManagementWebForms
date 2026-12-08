@@ -38,7 +38,6 @@ namespace UserManagement.WebForms
             },
             message => lblMessage.Text = message);
         }
-
     }
 }
 

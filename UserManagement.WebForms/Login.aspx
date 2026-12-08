@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" Async="true" AutoEventWireup="true"
     CodeBehind="Login.aspx.cs"
     Inherits="UserManagement.WebForms.Login" %>
+
 <%@ Register Src="~/Controls/TextBoxControl.ascx"
     TagPrefix="uc"
     TagName="TextBoxControl" %>
@@ -12,33 +13,41 @@
     <link href="Content/Site.css" rel="stylesheet" />
 </head>
 <body class="auth-page">
-<form Id="form1" runat="server">
+    <form id="form1" runat="server">
 
-    <h2>Login</h2>
+        <h2>Login</h2>
+        <asp:HyperLink
+            ID="lnkHome"
+            runat="server"
+            NavigateUrl="Home.aspx"
+            CssClass="home-button"
+            Text="← Back to Home" />
 
-    <p>Username</p>
-<uc:TextBoxControl
-    ID="txtUsername"
-    runat="server" />
-    <p>Password</p>
-    <asp:TextBox Id="txtPassword" runat="server"
-        TextMode="Password" />
+        <p>Username</p>
+        <uc:TextBoxControl
+            ID="txtUsername"
+            runat="server" />
+        <p>Password</p>
+        <asp:TextBox ID="txtPassword" runat="server"
+            TextMode="Password" />
 
-    <br /><br />
+        <br />
+        <br />
 
-    <asp:Button Id="btnLogin" runat="server"
-        Text="Login"
-        OnClick="btnLogin_Click" />
+        <asp:Button ID="btnLogin" runat="server"
+            Text="Login"
+            OnClick="btnLogin_Click" />
 
-    <br /><br />
+        <br />
+        <br />
 
-    <asp:Label Id="lblMessage" runat="server" />
+        <asp:Label ID="lblMessage" runat="server" />
 
-    <p>
-        Don't have an account?
+        <p>
+            Don't have an account?
         <a href="Register.aspx">Register here</a>
-    </p>
+        </p>
 
-</form>
+    </form>
 </body>
 </html>

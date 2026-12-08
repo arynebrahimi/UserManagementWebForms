@@ -12,90 +12,93 @@
 
 <body class="home-page">
 
-<form id="form1" runat="server">
+    <form id="form1" runat="server">
 
-    <main class="home-container">
+        <main class="home-container">
 
-        <header class="home-header">
-            <div class="home-logo">
-                <span class="logo-icon">UM</span>
-                <span>User Management</span>
-            </div>
+            <header class="home-header">
+                <div class="home-logo">
+                    <span class="logo-icon">UM</span>
+                    <span>User Management</span>
+                </div>
 
-            <span class="header-label">WELCOME</span>
-        </header>
+                <span class="header-label">WELCOME</span>
+            </header>
 
-        <section class="home-content">
+            <section class="home-content">
 
-            <div class="home-badge">
-                <span class="status-dot"></span>
-                USER MANAGEMENT SYSTEM
-            </div>
+                <div class="home-badge">
+                    <span class="status-dot"></span>
+                    USER MANAGEMENT SYSTEM
+           
+                </div>
 
-            <h1>
-                Manage Your Users.
-                <span>Simply & Securely.</span>
-            </h1>
+                <h1>Manage Your Users.
+               
+                    <span>Simply & Securely.</span>
+                </h1>
 
-            <p class="home-description">
-                Welcome to our User Management System.
-                Create your account or sign in to access
-                your personalized dashboard.
-            </p>
+                <p class="hero-description">
+                    Welcome to our User Management System. <br />
+                   Create your account or sign in to access
+    your personalized dashboard.
+                </p>
 
-            <div class="home-actions">
+                <div class="home-actions">
 
-                <a href="Login.aspx" class="home-card login-card">
+                    <a href="Login.aspx" class="home-card login-card">
 
-                    <div class="card-icon">
-                        <span>→</span>
-                    </div>
+                        <div class="card-icon">
+                            <span>→</span>
+                        </div>
 
-                    <div class="card-content">
-                        <h2>Login</h2>
-                        <p>
-                            Already have an account?
+                        <div class="card-content">
+                            <h2>Login</h2>
+                            <p>
+                                Already have an account?
                             Sign in to continue.
-                        </p>
-                    </div>
+                       
+                            </p>
+                        </div>
 
-                    <span class="card-arrow">↗</span>
+                        <span class="card-arrow">↗</span>
 
-                </a>
+                    </a>
 
-                <a href="Register.aspx" class="home-card register-card">
+                    <a href="Register.aspx" class="home-card register-card">
 
-                    <div class="card-icon">
-                        <span>+</span>
-                    </div>
+                        <div class="card-icon">
+                            <span>+</span>
+                        </div>
 
-                    <div class="card-content">
-                        <h2>Create Account</h2>
-                        <p>
-                            New here? Create your account
+                        <div class="card-content">
+                            <h2>Create Account</h2>
+                            <p>
+                                New here? Create your account
                             and get started.
-                        </p>
-                    </div>
+                       
+                            </p>
+                        </div>
 
-                    <span class="card-arrow">↗</span>
+                        <span class="card-arrow">↗</span>
 
-                </a>
+                    </a>
 
-            </div>
+                </div>
 
-            <div class="home-footer">
-                <span>USER MANAGEMENT SYSTEM</span>
-                <span>Simple · Organized · Efficient</span>
-            </div>
+                <div class="home-footer">
+                    <span>USER MANAGEMENT SYSTEM</span>
+                    <span>Simple · Organized · Efficient</span>
+                </div>
 
-        </section>
+            </section>
 
-        <div class="home-decoration decoration-one"></div>
-        <div class="home-decoration decoration-two"></div>
+            <div class="home-decoration decoration-one"></div>
+            <div class="home-decoration decoration-two"></div>
 
-    </main>
+        </main>
 
-</form>
+    </form>
 
 </body>
 </html>

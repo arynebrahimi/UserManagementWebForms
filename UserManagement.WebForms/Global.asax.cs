@@ -45,5 +45,17 @@ namespace UserManagement.WebForms
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+        void Application_Error(object sender, EventArgs e)
+        {
+            Exception exception = Server.GetLastError();
+
+            ErrorHandler.HandleGlobalException(exception);
+
+            Server.ClearError();
+
+            Response.Redirect("~/ErrorPage.aspx", false);
+
+            Context.ApplicationInstance.CompleteRequest();
+        }
     }
 }
