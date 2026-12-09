@@ -32,7 +32,7 @@ namespace UserManagement.WebForms
 
                 Session["UserName"] = authUsername;
 
-                Response.Redirect("Users.aspx", false);
+                Response.Redirect("Dashboard.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
 
             },

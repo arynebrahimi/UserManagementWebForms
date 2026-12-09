@@ -14,7 +14,7 @@
     <link href="Content/Site.css" rel="stylesheet" />
 </head>
 
-<body class="users-page">
+<body class="users-page logs-page">
 
     <form id="form1" runat="server">
 
@@ -66,6 +66,7 @@
         <asp:GridView
             ID="gvLogs"
             runat="server"
+            CssClass="logs-table"
             AutoGenerateColumns="false"
             AllowPaging="true"
             AllowCustomPaging="true"

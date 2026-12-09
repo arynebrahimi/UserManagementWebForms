@@ -23,6 +23,10 @@ namespace UserManagement.Persistence.BaseInfos.Users
 
             if (request.Id.HasValue)
                 users = users.Where(u => u.Id == request.Id.Value);
+            if (!string.IsNullOrWhiteSpace(request.Role))
+            {
+                users = users.Where(u => u.Role == request.Role);
+            }
 
             string usernameKeyword = request.Username;
             string personKeyword = request.Person?.Keyword;

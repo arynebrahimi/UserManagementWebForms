@@ -39,8 +39,9 @@
                 </h1>
 
                 <p class="hero-description">
-                    Welcome to our User Management System. <br />
-                   Create your account or sign in to access
+                    Welcome to our User Management System.
+                    <br />
+                    Create your account or sign in to access
     your personalized dashboard.
                 </p>
 
@@ -85,6 +86,35 @@
                     </a>
 
                 </div>
+
+                <div class="home-features">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">♧</div>
+                        <div>
+                            <h3>Secure Authentication</h3>
+                            <p>Protected access to your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">◎</div>
+                        <div>
+                            <h3>User Management</h3>
+                            <p>Manage users in one organized place.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">◇</div>
+                        <div>
+                            <h3>Role Based Access</h3>
+                            <p>Different permissions for each role.</p>
+                        </div>
+                    </div>
+
+                </div>
+
 
                 <div class="home-footer">
                     <span>USER MANAGEMENT SYSTEM</span>

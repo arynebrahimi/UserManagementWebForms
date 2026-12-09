@@ -31,6 +31,7 @@ namespace UserManagement.Application.BaseInfo.Users
                     Keyword = keyword
                 };
             }
+            searchRequest.Role = request?.Role;
 
             return searchRequest;
         }

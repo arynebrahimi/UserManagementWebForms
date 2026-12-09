@@ -206,6 +206,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Controls\TextBoxControl.ascx" />
+    <Content Include="Dashboard.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="ErrorPage.aspx" />
     <Content Include="favicon.ico" />
@@ -300,6 +301,13 @@
     </Compile>
     <Compile Include="Controls\TextBoxControl.ascx.designer.cs">
       <DependentUpon>TextBoxControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Dependency Injection\UnityServiceProvider.cs" />
     <Compile Include="EditUser.aspx.cs">

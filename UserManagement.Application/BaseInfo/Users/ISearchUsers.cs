@@ -12,6 +12,7 @@ namespace UserManagement.Application.BaseInfo.Users
         {
             public int? Id { get; set; }
             public string Username { get; set; }
+            public string Role { get; set; }
             public ISearchPersons.Request Person { get; set; }
         }
     }
