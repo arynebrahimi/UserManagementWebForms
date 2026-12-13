@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.DTOs;
@@ -9,7 +8,7 @@ using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
-    public partial class Logs : Page
+    public partial class Logs : BasePage
     {
         private const int PageSize = 10;
 
@@ -25,10 +24,13 @@ namespace UserManagement.WebForms
 
         protected override void OnInit(EventArgs e)
         {
-            if (!_getAllLogs.CanView(CurrentUserName))
-                throw new HttpException(403, "Access denied.");
-
             base.OnInit(e);
+
+            if (string.IsNullOrWhiteSpace(CurrentUserName) ||
+                !_getAllLogs.CanView(CurrentUserName))
+            {
+                throw new HttpException(403, "Access denied.");
+            }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -39,12 +41,7 @@ namespace UserManagement.WebForms
 
         private void ExecuteLoadLogs()
         {
-            lblMessage.Text = string.Empty;
-
-            ErrorHandler.Execute(
-                LoadLogs,
-                message => lblMessage.Text =
-                    Server.HtmlEncode(message));
+            Execute(LoadLogs);
         }
 
         private void LoadLogs()
@@ -52,11 +49,8 @@ namespace UserManagement.WebForms
             var request = new LogSearchDto
             {
                 Keyword = txtSearch.GetValue(),
-
                 Level = ddlLevel.SelectedValue,
-
                 PageNumber = gvLogs.PageIndex + 1,
-
                 PageSize = PageSize
             };
 
@@ -86,7 +80,6 @@ namespace UserManagement.WebForms
             EventArgs e)
         {
             gvLogs.PageIndex = 0;
-
             ExecuteLoadLogs();
         }
 
@@ -95,9 +88,7 @@ namespace UserManagement.WebForms
             EventArgs e)
         {
             txtSearch.SetValue(string.Empty);
-
             ddlLevel.SelectedIndex = 0;
-
             gvLogs.PageIndex = 0;
 
             ExecuteLoadLogs();
@@ -108,14 +99,12 @@ namespace UserManagement.WebForms
             GridViewPageEventArgs e)
         {
             gvLogs.PageIndex = e.NewPageIndex;
-
             ExecuteLoadLogs();
         }
 
         protected string GetPersianDate(object value)
         {
-            return Convert.ToDateTime(value)
-                .ToPersianDate();
+            return Convert.ToDateTime(value).ToPersianDate();
         }
     }
 }

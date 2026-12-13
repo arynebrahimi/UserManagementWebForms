@@ -2,6 +2,10 @@
     CodeBehind="Register.aspx.cs"
     Inherits="UserManagement.WebForms.Register" %>
 
+<%@ Register Src="~/Controls/ToastControl.ascx"
+    TagPrefix="uc"
+    TagName="ToastControl" %>
+
 <%@ Register Src="~/Controls/TextBoxControl.ascx"
     TagPrefix="uc"
     TagName="TextBoxControl" %>
@@ -16,6 +20,9 @@
 <body class="auth-page">
 
     <form id="form1" runat="server">
+         <uc:ToastControl
+        ID="toastControl"
+        runat="server" />
 
         <h2>Register</h2>
         <asp:HyperLink

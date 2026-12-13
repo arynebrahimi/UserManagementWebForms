@@ -1,18 +1,19 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Web;
 using System.Web.Optimization;
 using System.Web.Routing;
 using Unity;
+using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.Interfaces;
 using UserManagement.Persistence.BaseInfos.Persons;
 using UserManagement.Persistence.BaseInfos.Users;
 using UserManagement.Persistence.Data;
-using UserManagement.WebForms.DependencyInjection;
-using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Persistence.Services;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.DependencyInjection;
 
 namespace UserManagement.WebForms
 {
@@ -35,9 +36,8 @@ namespace UserManagement.WebForms
             container.RegisterType<IAuthenticateUser, AuthenticateUser>();
             container.RegisterType<ILogService, LogService>();
             container.RegisterType<IGetAllLogs, GetAllLogs>();
-
-            ErrorHandler.Initialize(
-                container.Resolve<ILogService>());
+            container.RegisterType<ErrorHandler>();
+            container.RegisterType<IGetMyProfile, GetMyProfile>();
 
             HttpRuntime.WebObjectActivator =
                 new UnityServiceProvider(container);
@@ -45,17 +45,42 @@ namespace UserManagement.WebForms
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
         void Application_Error(object sender, EventArgs e)
         {
-            Exception exception = Server.GetLastError();
+            try
+            {
+                Exception exception = Server.GetLastError();
 
-            ErrorHandler.HandleGlobalException(exception);
+                var errorHandler =
+                    HttpRuntime.WebObjectActivator.GetService(
+                        typeof(ErrorHandler)) as ErrorHandler;
 
-            Server.ClearError();
+                errorHandler?.HandleGlobalException(exception);
+            }
+            catch (Exception loggingException)
+            {
+                Trace.TraceError(
+                    "Global error handling failed: {0}",
+                    loggingException);
+            }
+            finally
+            {
+                Server.ClearError();
 
-            Response.Redirect("~/ErrorPage.aspx", false);
+                string currentPage =
+                    Request.AppRelativeCurrentExecutionFilePath;
 
-            Context.ApplicationInstance.CompleteRequest();
+                if (!currentPage.EndsWith(
+                    "ErrorPage.aspx",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    Response.Redirect("~/ErrorPage.aspx", false);
+
+                    Context.ApplicationInstance.CompleteRequest();
+                }
+            }
         }
+
     }
 }

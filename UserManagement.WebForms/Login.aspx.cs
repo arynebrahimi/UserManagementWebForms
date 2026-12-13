@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
-    public partial class Login : Page
+    public partial class Login : BasePage
     {
         private readonly IAuthenticateUser _authenticateUser;
 
@@ -15,10 +14,9 @@ namespace UserManagement.WebForms
             _authenticateUser = authenticateUser;
         }
 
-
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            ErrorHandler.Execute(() =>
+            Execute(() =>
             {
                 var request = new LoginDto
                 {
@@ -32,12 +30,10 @@ namespace UserManagement.WebForms
 
                 Session["UserName"] = authUsername;
 
-                Response.Redirect("Dashboard.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
-
-            },
-            message => lblMessage.Text = message);
+                RedirectWithSuccess(
+                     "Dashboard.aspx",
+                     "Welcome back! You have logged in successfully.");
+            });
         }
     }
 }
-

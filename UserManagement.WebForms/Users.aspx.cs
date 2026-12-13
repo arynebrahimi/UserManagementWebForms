@@ -1,16 +1,15 @@
 ﻿using System;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using Unity;
+using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Extensions;
 using UserManagement.WebForms.Common;
-using UserManagement.Application.BaseInfo.Logs;
 
 namespace UserManagement.WebForms
 {
-    public partial class Users : Page
+    public partial class Users : BasePage
     {
         private const int PageSize = 10;
 
@@ -19,6 +18,7 @@ namespace UserManagement.WebForms
 
         [Dependency]
         public IDeleteUser DeleteUser { get; set; }
+
         [Dependency]
         public IGetAllLogs GetAllLogs { get; set; }
 
@@ -28,15 +28,15 @@ namespace UserManagement.WebForms
 
             if (string.IsNullOrWhiteSpace(username))
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("Login.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
-            lnkLogs.Visible = false;
-
-            ErrorHandler.Execute(
-                () => lnkLogs.Visible = GetAllLogs.CanView(username),
-                message => lblMessage.Text = message);
+            Execute(() =>
+            {
+                lnkLogs.Visible = GetAllLogs.CanView(username);
+            });
 
             if (!IsPostBack)
                 ExecuteLoadUsers();
@@ -49,10 +49,7 @@ namespace UserManagement.WebForms
 
         private void ExecuteLoadUsers()
         {
-            ErrorHandler.Execute(
-                () => LoadUsers(),
-                message => lblMessage.Text = message
-            );
+            Execute(LoadUsers);
         }
 
         private void LoadUsers()
@@ -71,12 +68,15 @@ namespace UserManagement.WebForms
 
             if (totalPages > 0 && gvUsers.PageIndex >= totalPages)
                 gvUsers.PageIndex = totalPages - 1;
+            else if (totalPages == 0)
+                gvUsers.PageIndex = 0;
 
             request.PageNumber = gvUsers.PageIndex + 1;
 
             gvUsers.VirtualItemCount = count;
 
             gvUsers.DataSource = GetAllUsers.GetAll(request);
+
             gvUsers.DataBind();
         }
 
@@ -98,7 +98,8 @@ namespace UserManagement.WebForms
 
         protected void btnShowAll_Click(object sender, EventArgs e)
         {
-            txtSearch.SetValue("");
+            txtSearch.SetValue(string.Empty);
+
             gvUsers.PageIndex = 0;
 
             ExecuteLoadUsers();
@@ -111,7 +112,7 @@ namespace UserManagement.WebForms
             if (e.CommandName != "DeleteUser")
                 return;
 
-            ErrorHandler.Execute(() =>
+            Execute(() =>
             {
                 int id = Convert.ToInt32(e.CommandArgument);
 
@@ -119,17 +120,16 @@ namespace UserManagement.WebForms
 
                 LoadUsers();
 
-            },
-            message => lblMessage.Text = message);
+            }, "User deleted successfully.");
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
-            Session.Abandon();
 
-            Response.Redirect("Login.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
+            RedirectWithSuccess(
+                "Login.aspx",
+                "You have logged out successfully.");
         }
     }
 }

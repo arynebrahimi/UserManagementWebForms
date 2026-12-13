@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
-    public partial class EditUser : Page
+    public partial class EditUser : BasePage
     {
         private readonly IGetUserById _getUserById;
         private readonly IUpdateUser _updateUser;
@@ -27,24 +26,20 @@ namespace UserManagement.WebForms
             {
                 Response.Redirect("Login.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
-                return;
             }
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-            {
-                ErrorHandler.Execute(
-                    () => LoadUser(),
-                    message => lblMessage.Text = message
-                );
-            }
+                Execute(LoadUser);
         }
 
         private void LoadUser()
         {
-            if (!int.TryParse(Request.QueryString["id"], out int id))
+            if (!int.TryParse(
+                Request.QueryString["id"],
+                out int id))
             {
                 RedirectToUsers();
                 return;
@@ -68,9 +63,12 @@ namespace UserManagement.WebForms
         protected void btnUpdate_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid)
+            {
+                ShowWarning("Please check your input.");
                 return;
+            }
 
-            ErrorHandler.Execute(() =>
+            Execute(() =>
             {
                 var request = new UpdateUserDto
                 {
@@ -83,15 +81,14 @@ namespace UserManagement.WebForms
                 _updateUser.Update(request);
 
                 RedirectToUsers();
-
-            },
-            message => lblMessage.Text = message);
+            });
         }
 
         private void RedirectToUsers()
         {
-            Response.Redirect("Users.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
+            RedirectWithSuccess(
+                  "Users.aspx",
+                  "User updated successfully.");
         }
     }
 }

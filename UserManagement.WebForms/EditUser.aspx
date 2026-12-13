@@ -2,6 +2,10 @@
     CodeBehind="EditUser.aspx.cs"
     Inherits="UserManagement.WebForms.EditUser" %>
 
+<%@ Register Src="~/Controls/ToastControl.ascx"
+    TagPrefix="uc"
+    TagName="ToastControl" %>
+
 <%@ Register Src="~/Controls/TextBoxControl.ascx"
     TagPrefix="uc"
     TagName="TextBoxControl" %>
@@ -14,6 +18,9 @@
 </head>
 <body>
     <form id="form1" runat="server">
+        <uc:ToastControl
+    ID="toastControl"
+    runat="server" />
 
         <h2>Edit User</h2>
 

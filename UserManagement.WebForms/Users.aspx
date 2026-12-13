@@ -2,6 +2,10 @@
     CodeBehind="Users.aspx.cs"
     Inherits="UserManagement.WebForms.Users" %>
 
+<%@ Register Src="~/Controls/ToastControl.ascx"
+    TagPrefix="uc"
+    TagName="ToastControl" %>
+
 <%@ Register Src="~/Controls/TextBoxControl.ascx"
     TagPrefix="uc"
     TagName="TextBoxControl" %>
@@ -15,6 +19,9 @@
 
 <body class="users-page">
     <form id="form1" runat="server">
+        <uc:ToastControl
+        ID="toastControl"
+        runat="server" />
 
         <h2>Users List</h2>
 

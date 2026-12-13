@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Web.UI;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Domain.Entities;
@@ -7,7 +6,7 @@ using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
-    public partial class Register : Page
+    public partial class Register : BasePage
     {
         private readonly IAddUser _addUser;
 
@@ -16,13 +15,15 @@ namespace UserManagement.WebForms
             _addUser = addUser;
         }
 
-
         protected void btnRegister_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid)
+            {
+                ShowWarning("Please check your input.");
                 return;
+            }
 
-            ErrorHandler.Execute(() =>
+            Execute(() =>
             {
                 var request = new RegisterUserDto
                 {
@@ -36,12 +37,10 @@ namespace UserManagement.WebForms
 
                 Session["UserName"] = user.UserName;
 
-                Response.Redirect("Users.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
-
-            },
-            message => lblMessage.Text = message);
+                RedirectWithSuccess(
+                      "Users.aspx",
+                      "Your account was created successfully.");
+            });
         }
-
     }
 }

@@ -206,6 +206,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Controls\TextBoxControl.ascx" />
+    <Content Include="Controls\ToastControl.ascx" />
     <Content Include="Dashboard.aspx" />
     <Content Include="EditUser.aspx" />
     <Content Include="ErrorPage.aspx" />
@@ -287,6 +288,10 @@
       <DependentUpon>About.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Common\ApplicationError.cs" />
+    <Compile Include="Common\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Common\ErrorHandler.cs" />
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
@@ -301,6 +306,13 @@
     </Compile>
     <Compile Include="Controls\TextBoxControl.ascx.designer.cs">
       <DependentUpon>TextBoxControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ToastControl.ascx.cs">
+      <DependentUpon>ToastControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\ToastControl.ascx.designer.cs">
+      <DependentUpon>ToastControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>

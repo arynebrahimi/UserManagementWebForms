@@ -1,15 +1,13 @@
 ﻿using System;
-using System.Web;
-using System.Web.UI;
 using Unity;
-using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.BaseInfo.Logs;
+using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
 {
-    public partial class Dashboard : Page
+    public partial class Dashboard : BasePage
     {
         [Dependency]
         public IGetAllUsers GetAllUsers { get; set; }
@@ -22,6 +20,7 @@ namespace UserManagement.WebForms
 
         protected void Page_Load(object sender, EventArgs e)
         {
+
             if (string.IsNullOrWhiteSpace(CurrentUserName))
             {
                 Response.Redirect("Login.aspx", false);
@@ -37,49 +36,47 @@ namespace UserManagement.WebForms
         {
             lblWelcome.Text = Server.HtmlEncode(CurrentUserName);
 
-            ErrorHandler.Execute(
-                () =>
-                {
-                    bool isAdmin =
-                        GetAllLogs.CanView(CurrentUserName);
+            Execute(() =>
+            {
+                bool isAdmin =
+                    GetAllLogs.CanView(CurrentUserName);
 
-                    lblRole.Text = isAdmin ? "Administrator" : "User";
+                lblRole.Text = isAdmin ? "Administrator" : "User";
 
-                    lnkLogs.Visible = isAdmin;
-                    litAvatar.Text = Server.HtmlEncode(
-    CurrentUserName.Substring(0, 1).ToUpperInvariant());
+                lnkLogs.Visible = isAdmin;
+                lnkManageLogs.Visible = isAdmin;
 
-                    int totalUsers = GetAllUsers.GetCount();
+                litAvatar.Text = Server.HtmlEncode(
+                    CurrentUserName.Substring(0, 1)
+                        .ToUpperInvariant());
 
-                    int adminCount = GetAllUsers.GetCount(
-                        new UserSearchDto
-                        {
-                            Role = "Admin"
-                        });
+                int totalUsers = GetAllUsers.GetCount();
 
-                    int regularUsers = GetAllUsers.GetCount(
-                        new UserSearchDto
-                        {
-                            Role = "User"
-                        });
+                int adminCount = GetAllUsers.GetCount(
+                    new UserSearchDto
+                    {
+                        Role = "Admin"
+                    });
 
-                    lblTotalUsers.Text = totalUsers.ToString();
-                    lblAdmins.Text = adminCount.ToString();
-                    lblRegularUsers.Text = regularUsers.ToString();
-                },
-                message =>
-                {
-                    lblMessage.Text = Server.HtmlEncode(message);
-                });
+                int regularUsers = GetAllUsers.GetCount(
+                    new UserSearchDto
+                    {
+                        Role = "User"
+                    });
+
+                lblTotalUsers.Text = totalUsers.ToString();
+                lblAdmins.Text = adminCount.ToString();
+                lblRegularUsers.Text = regularUsers.ToString();
+            });
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
-            Session.Abandon();
 
-            Response.Redirect("Login.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
+            RedirectWithSuccess(
+                "Login.aspx",
+                "You have logged out successfully.");
         }
     }
 }

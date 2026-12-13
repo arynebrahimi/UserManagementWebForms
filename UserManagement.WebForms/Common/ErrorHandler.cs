@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
 using System.Web;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Interfaces;
@@ -8,46 +7,16 @@ using UserManagement.Domain.Entities;
 
 namespace UserManagement.WebForms.Common
 {
-    public static class ErrorHandler
+    public class ErrorHandler
     {
-        private static ILogService _logService;
+        private readonly ILogService _logService;
 
-        public static void Initialize(ILogService logService)
+        public ErrorHandler(ILogService logService)
         {
             _logService = logService ??
                 throw new ArgumentNullException(nameof(logService));
         }
-
-        public static bool Execute(
-            Action operation,
-            Action<string> displayError)
-        {
-            if (operation == null)
-                throw new ArgumentNullException(nameof(operation));
-
-            if (displayError == null)
-                throw new ArgumentNullException(nameof(displayError));
-
-            try
-            {
-                operation();
-                return true;
-            }
-            catch (UserManagementException ex)
-            {
-                WriteLog("Warning", ex);
-                displayError(ex.Message);
-                return false;
-            }
-            catch (Exception ex)
-            {
-                WriteLog("Error", ex);
-                displayError("An Unexpected Error Occurred.");
-                return false;
-            }
-        }
-
-        public static void HandleGlobalException(Exception exception)
+        public void HandleGlobalException(Exception exception)
         {
             if (exception == null)
                 return;
@@ -55,7 +24,32 @@ namespace UserManagement.WebForms.Common
             WriteLog("Error", exception);
         }
 
-        private static void WriteLog(
+        public bool Execute(ApplicationOperation operation)
+        {
+            if (operation == null)
+                throw new ArgumentNullException(nameof(operation));
+
+            try
+            {
+                operation();
+
+                return true;
+            }
+            catch (UserManagementException ex)
+            {
+                WriteLog("Warning", ex);
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                WriteLog("Error", ex);
+
+                return false;
+            }
+        }
+
+        private void WriteLog(
             string level,
             Exception exception)
         {
@@ -89,67 +83,10 @@ namespace UserManagement.WebForms.Common
             }
             catch (Exception loggingException)
             {
-                WriteFallbackLog(exception, loggingException);
-            }
-        }
-
-        private static void WriteFallbackLog(
-            Exception originalException,
-            Exception loggingException)
-        {
-            try
-            {
-                string directory;
-
-                var context = HttpContext.Current;
-
-                if (context != null)
-                {
-                    directory = context.Server.MapPath(
-                        "~/App_Data/Logs");
-                }
-                else
-                {
-                    directory = Path.Combine(
-                        AppDomain.CurrentDomain.BaseDirectory,
-                        "App_Data",
-                        "Logs");
-                }
-
-                Directory.CreateDirectory(directory);
-
-                string fileName =
-                    "Fallback-" +
-                    DateTime.UtcNow.ToString("yyyyMMdd") +
-                    ".txt";
-
-                string filePath = Path.Combine(
-                    directory, fileName);
-
-                string content =
-                    "========================================" +
-                    Environment.NewLine +
-                    "Time (UTC): " + DateTime.UtcNow +
-                    Environment.NewLine +
-                    "Original Exception:" +
-                    Environment.NewLine +
-                    originalException +
-                    Environment.NewLine +
-                    "Logging Exception:" +
-                    Environment.NewLine +
-                    loggingException +
-                    Environment.NewLine;
-
-                File.AppendAllText(
-                    filePath,
-                    content,
-                    System.Text.Encoding.UTF8);
-            }
-            catch (Exception fallbackException)
-            {
                 Trace.TraceError(
-                    "Fallback logging failed: {0}",
-                    fallbackException);
+                    "Logging failed. Original: {0}, Logging: {1}",
+                    exception.GetType().FullName,
+                    loggingException.GetType().FullName);
             }
         }
 

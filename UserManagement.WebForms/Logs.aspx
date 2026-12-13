@@ -2,6 +2,10 @@
     CodeBehind="Logs.aspx.cs"
     Inherits="UserManagement.WebForms.Logs" %>
 
+<%@ Register Src="~/Controls/ToastControl.ascx"
+    TagPrefix="uc"
+    TagName="ToastControl" %>
+
 <%@ Register Src="~/Controls/TextBoxControl.ascx"
     TagPrefix="uc"
     TagName="TextBoxControl" %>
@@ -17,6 +21,9 @@
 <body class="users-page logs-page">
 
     <form id="form1" runat="server">
+        <uc:ToastControl
+    ID="toastControl"
+    runat="server" />
 
         <h2>System Logs</h2>
 

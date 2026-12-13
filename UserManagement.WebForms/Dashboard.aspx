@@ -2,6 +2,10 @@
     CodeBehind="Dashboard.aspx.cs"
     Inherits="UserManagement.WebForms.Dashboard" %>
 
+<%@ Register Src="~/Controls/ToastControl.ascx"
+    TagPrefix="uc"
+    TagName="ToastControl" %>
+
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -13,6 +17,10 @@
 <body class="dashboard-page">
 
     <form id="form1" runat="server">
+
+        <uc:ToastControl
+            ID="toastControl"
+            runat="server" />
 
         <div class="dashboard-layout">
 
