@@ -38,7 +38,7 @@ namespace UserManagement.WebForms
             container.RegisterType<IGetAllLogs, GetAllLogs>();
             container.RegisterType<ErrorHandler>();
             container.RegisterType<IGetMyProfile, GetMyProfile>();
-
+            container.RegisterType<IChangePassword, ChangePassword>();
             HttpRuntime.WebObjectActivator =
                 new UnityServiceProvider(container);
 

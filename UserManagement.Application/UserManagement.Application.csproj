@@ -46,7 +46,9 @@
     <Compile Include="BaseInfo\Logs\GetAllLogs.cs" />
     <Compile Include="BaseInfo\Logs\IGetAllLogs.cs" />
     <Compile Include="BaseInfo\Persons\Interfaces\ISearchPersons.cs" />
+    <Compile Include="BaseInfo\Users\ChangePassword.cs" />
     <Compile Include="BaseInfo\Users\GetMyProfile.cs" />
+    <Compile Include="BaseInfo\Users\IChangePassword.cs" />
     <Compile Include="BaseInfo\Users\IGetMyProfile.cs" />
     <Compile Include="BaseInfo\Users\ISearchUsers.cs" />
     <Compile Include="BaseInfo\Users\IAuthenticateUser.cs" />
