@@ -48,6 +48,10 @@
                         <span>♙</span>
                         Manage Users
                 </a>
+                    <a href="Profile.aspx" class="nav-item">
+                        <span>♙</span>
+                        My Profile
+</a>
 
                     <asp:HyperLink
                         ID="lnkLogs"
