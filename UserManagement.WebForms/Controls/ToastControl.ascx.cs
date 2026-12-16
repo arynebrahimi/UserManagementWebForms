@@ -1,63 +1,38 @@
-﻿using System.Web.UI;
+﻿using System;
+using System.Web.Script.Serialization;
+using System.Web.UI;
 
 namespace UserManagement.WebForms.Controls
 {
     public partial class ToastControl : UserControl
     {
-        public void ShowSuccess(string message)
+        public void ShowToast(string message, string type)
         {
-            Show("Success", message, "success", "&#10003;");
-        }
+            type = (type ?? string.Empty).ToLowerInvariant();
 
-        public void ShowError(string message)
-        {
-            Show("Error", message, "error", "&#10006;");
-        }
+            if (type != "success" &&
+                type != "error" &&
+                type != "warning")
+            {
+                throw new ArgumentException(
+                    "Invalid toast type.", nameof(type));
+            }
 
-        public void ShowWarning(string message)
-        {
-            Show("Warning", message, "warning", "&#9888;");
-        }
-        public void Hide()
-        {
-            pnlToast.Visible = false;
-        }
+            var serializer = new JavaScriptSerializer();
 
-        private void Show(
-            string title,
-            string message,
-            string type,
-            string icon)
-        {
-            pnlToast.Visible = true;
+            string safeMessage = serializer.Serialize(
+                message ?? string.Empty);
 
-            pnlToast.CssClass = "toast-message toast-" + type;
+            string safeType = serializer.Serialize(type);
 
-            lblTitle.Text = title;
-
-            lblMessage.Text = Server.HtmlEncode(message);
-
-            litIcon.Text = icon;
-
-            string script = $@"
-                setTimeout(function() {{
-                    var toast = document.getElementById(
-                        '{pnlToast.ClientID}');
-
-                    if (toast) {{
-                        toast.classList.add('toast-hide');
-
-                        setTimeout(function() {{
-                            if (toast.parentNode) {{
-                                toast.parentNode.removeChild(toast);
-                            }}
-                        }}, 300);
-                    }}
-                }}, 4000);";
+            string script = string.Format(
+                "showToast({0}, {1});",
+                safeMessage,
+                safeType);
 
             Page.ClientScript.RegisterStartupScript(
                 GetType(),
-                "Toast_" + pnlToast.ClientID,
+                "Toast_" + Guid.NewGuid().ToString("N"),
                 script,
                 true);
         }

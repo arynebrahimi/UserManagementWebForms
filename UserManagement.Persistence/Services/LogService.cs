@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using UserManagement.Application.Interfaces;
 using UserManagement.Domain.Entities;
 using UserManagement.Persistence.Data;
@@ -12,11 +13,22 @@ namespace UserManagement.Persistence.Services
             if (log == null)
                 throw new ArgumentNullException(nameof(log));
 
-            log.CreatedAt = DateTime.UtcNow;
+            if (!log.FallbackId.HasValue)
+                log.FallbackId = Guid.NewGuid();
+
+            if (log.CreatedAt == DateTime.MinValue)
+                log.CreatedAt = DateTime.UtcNow;
 
             using (var db = new AppDbContext())
             {
-                db.Add(log);
+                bool exists = db.Logs.Any(
+                    x => x.FallbackId == log.FallbackId);
+
+                if (exists)
+                    return;
+
+                db.Logs.Add(log);
+
                 db.SaveChanges();
             }
         }

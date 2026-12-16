@@ -10,11 +10,17 @@ namespace UserManagement.WebForms.Common
     public class ErrorHandler
     {
         private readonly ILogService _logService;
+        private readonly FallbackLogWriter _fallbackLogWriter;
 
-        public ErrorHandler(ILogService logService)
+        public ErrorHandler(
+            ILogService logService,
+            FallbackLogWriter fallbackLogWriter)
         {
             _logService = logService ??
                 throw new ArgumentNullException(nameof(logService));
+
+            _fallbackLogWriter = fallbackLogWriter ??
+                throw new ArgumentNullException(nameof(fallbackLogWriter));
         }
         public void HandleGlobalException(Exception exception)
         {
@@ -24,40 +30,17 @@ namespace UserManagement.WebForms.Common
             WriteLog("Error", exception);
         }
 
-        public bool Execute(ApplicationOperation operation)
-        {
-            if (operation == null)
-                throw new ArgumentNullException(nameof(operation));
-
-            try
-            {
-                operation();
-
-                return true;
-            }
-            catch (UserManagementException ex)
-            {
-                WriteLog("Warning", ex);
-
-                return false;
-            }
-            catch (Exception ex)
-            {
-                WriteLog("Error", ex);
-
-                return false;
-            }
-        }
-
         private void WriteLog(
             string level,
             Exception exception)
         {
+            Log log;
+
             try
             {
                 var context = HttpContext.Current;
 
-                var log = new Log
+                log = new Log
                 {
                     Level = level,
 
@@ -78,17 +61,44 @@ namespace UserManagement.WebForms.Common
                         context?.Session?["UserName"] as string,
                         256)
                 };
-
-                _logService.Write(log);
             }
             catch (Exception loggingException)
             {
                 Trace.TraceError(
-                    "Logging failed. Original: {0}, Logging: {1}",
+                    "Failed to create log. Original: {0}, Logging: {1}",
                     exception.GetType().FullName,
                     loggingException.GetType().FullName);
+
+                return;
+            }
+
+            try
+            {
+                _logService.Write(log);
+            }
+            catch (Exception databaseException)
+            {
+                try
+                {
+                    _fallbackLogWriter.Write(
+                     log,
+                     exception,
+                     databaseException);
+
+                    Trace.TraceWarning(
+                        "Database logging failed. Log saved to fallback file. Error: {0}",
+                        databaseException.GetType().FullName);
+                }
+                catch (Exception fallbackException)
+                {
+                    Trace.TraceError(
+                        "Database and fallback logging failed. Database: {0}, Fallback: {1}",
+                        databaseException.GetType().FullName,
+                        fallbackException.GetType().FullName);
+                }
             }
         }
+
 
         private static string Limit(
             string value,

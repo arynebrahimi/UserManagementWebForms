@@ -22,7 +22,7 @@ namespace UserManagement.Application.BaseInfo.Users
             _usernameExists = usernameExists;
         }
 
-        public bool Add(RegisterUserDto request, out User user)
+        public void Add(RegisterUserDto request, out User user)
         {
             if (request == null)
                 throw new ArgumentNullException(nameof(request));
@@ -57,8 +57,6 @@ namespace UserManagement.Application.BaseInfo.Users
 
             _db.Add(user);
             _db.SaveChanges();
-
-            return true;
         }
     }
 }

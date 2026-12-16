@@ -7,6 +7,11 @@ namespace UserManagement.Persistence.Data
 {
     public class AppDbContext : DbContext, IDb
     {
+        static AppDbContext()
+        {
+            Database.SetInitializer<AppDbContext>(null);
+        }
+
         public AppDbContext() : base("DefaultConnection")
         {
         }
@@ -17,7 +22,7 @@ namespace UserManagement.Persistence.Data
 
         public DbSet<Log> Logs { get; set; }
         protected override void OnModelCreating(
-    DbModelBuilder modelBuilder)
+         DbModelBuilder modelBuilder)
         {
             var log = modelBuilder.Entity<Log>();
 
@@ -39,6 +44,17 @@ namespace UserManagement.Persistence.Data
 
             log.Property(x => x.UserName)
                 .HasMaxLength(256);
+            log.Property(x => x.FallbackId)
+                .IsOptional();
+            log.Property(x => x.LoggingExceptionType)
+                .IsOptional()
+                .HasMaxLength(300);
+
+            log.Property(x => x.LoggingExceptionMessage)
+                .IsOptional();
+
+            log.Property(x => x.LoggingStackTrace)
+                .IsOptional();
 
             base.OnModelCreating(modelBuilder);
         }

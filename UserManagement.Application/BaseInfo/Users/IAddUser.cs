@@ -5,6 +5,6 @@ namespace UserManagement.Application.BaseInfo.Users
 {
     public interface IAddUser
     {
-        bool Add(RegisterUserDto request, out User user);
+        void Add(RegisterUserDto request, out User user);
     }
 }

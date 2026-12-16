@@ -1,6 +1,7 @@
 ﻿using System;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
@@ -26,13 +27,14 @@ namespace UserManagement.WebForms
             {
                 Response.Redirect("Login.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
+                return;
             }
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-                Execute(LoadUser);
+                LoadUser();
         }
 
         private void LoadUser()
@@ -60,19 +62,33 @@ namespace UserManagement.WebForms
             txtEmail.SetValue(user.Person.Email);
         }
 
-        protected void btnUpdate_Click(object sender, EventArgs e)
+        protected void btnUpdate_Click(
+            object sender,
+            EventArgs e)
         {
             if (!Page.IsValid)
             {
-                ShowWarning("Please check your input.");
+                ShowToast(
+                    "Please check your input.",
+                    "warning");
+
                 return;
             }
 
-            Execute(() =>
+            if (!int.TryParse(hfId.Value, out int userId))
+            {
+                ShowToast(
+                    "Invalid user information.",
+                    "error");
+
+                return;
+            }
+
+            try
             {
                 var request = new UpdateUserDto
                 {
-                    Id = Convert.ToInt32(hfId.Value),
+                    Id = userId,
                     UserName = txtUsername.GetValue(),
                     FullName = txtFullName.GetValue(),
                     Email = txtEmail.GetValue()
@@ -80,15 +96,20 @@ namespace UserManagement.WebForms
 
                 _updateUser.Update(request);
 
-                RedirectToUsers();
-            });
+                RedirectWithSuccess(
+                    "Users.aspx",
+                    "User updated successfully.");
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+            }
         }
 
         private void RedirectToUsers()
         {
-            RedirectWithSuccess(
-                  "Users.aspx",
-                  "User updated successfully.");
+            Response.Redirect("Users.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

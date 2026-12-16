@@ -36,12 +36,7 @@ namespace UserManagement.WebForms
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
-                ExecuteLoadLogs();
-        }
-
-        private void ExecuteLoadLogs()
-        {
-            Execute(LoadLogs);
+                LoadLogs();
         }
 
         private void LoadLogs()
@@ -80,7 +75,7 @@ namespace UserManagement.WebForms
             EventArgs e)
         {
             gvLogs.PageIndex = 0;
-            ExecuteLoadLogs();
+            LoadLogs();
         }
 
         protected void btnShowAll_Click(
@@ -91,7 +86,7 @@ namespace UserManagement.WebForms
             ddlLevel.SelectedIndex = 0;
             gvLogs.PageIndex = 0;
 
-            ExecuteLoadLogs();
+            LoadLogs();
         }
 
         protected void gvLogs_PageIndexChanging(
@@ -99,12 +94,13 @@ namespace UserManagement.WebForms
             GridViewPageEventArgs e)
         {
             gvLogs.PageIndex = e.NewPageIndex;
-            ExecuteLoadLogs();
+            LoadLogs();
         }
 
         protected string GetPersianDate(object value)
         {
-            return Convert.ToDateTime(value).ToPersianDate();
+            return Convert.ToDateTime(value)
+                .ToPersianDate();
         }
     }
 }

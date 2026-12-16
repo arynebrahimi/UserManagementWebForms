@@ -4,6 +4,7 @@ using Unity;
 using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
 using UserManagement.WebForms.Common;
 
@@ -33,23 +34,15 @@ namespace UserManagement.WebForms
                 return;
             }
 
-            Execute(() =>
-            {
-                lnkLogs.Visible = GetAllLogs.CanView(username);
-            });
+            lnkLogs.Visible = GetAllLogs.CanView(username);
 
             if (!IsPostBack)
-                ExecuteLoadUsers();
+                LoadUsers();
         }
 
         protected string GetPersianDate(object value)
         {
             return Convert.ToDateTime(value).ToPersianDate();
-        }
-
-        private void ExecuteLoadUsers()
-        {
-            Execute(LoadUsers);
         }
 
         private void LoadUsers()
@@ -86,23 +79,27 @@ namespace UserManagement.WebForms
         {
             gvUsers.PageIndex = e.NewPageIndex;
 
-            ExecuteLoadUsers();
+            LoadUsers();
         }
 
-        protected void btnSearch_Click(object sender, EventArgs e)
+        protected void btnSearch_Click(
+            object sender,
+            EventArgs e)
         {
             gvUsers.PageIndex = 0;
 
-            ExecuteLoadUsers();
+            LoadUsers();
         }
 
-        protected void btnShowAll_Click(object sender, EventArgs e)
+        protected void btnShowAll_Click(
+            object sender,
+            EventArgs e)
         {
             txtSearch.SetValue(string.Empty);
 
             gvUsers.PageIndex = 0;
 
-            ExecuteLoadUsers();
+            LoadUsers();
         }
 
         protected void gvUsers_RowCommand(
@@ -112,20 +109,31 @@ namespace UserManagement.WebForms
             if (e.CommandName != "DeleteUser")
                 return;
 
-            Execute(() =>
+            int id = Convert.ToInt32(e.CommandArgument);
+
+            try
             {
-                int id = Convert.ToInt32(e.CommandArgument);
-
                 DeleteUser.Delete(id);
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+                return;
+            }
 
-                LoadUsers();
+            LoadUsers();
 
-            }, "User deleted successfully.");
+            ShowToast(
+                "User deleted successfully.",
+                "success");
         }
 
-        protected void btnLogout_Click(object sender, EventArgs e)
+        protected void btnLogout_Click(
+            object sender,
+            EventArgs e)
         {
             Session.Clear();
+            Session.Abandon();
 
             RedirectWithSuccess(
                 "Login.aspx",

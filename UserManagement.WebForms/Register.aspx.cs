@@ -1,6 +1,7 @@
 ﻿using System;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 using UserManagement.Domain.Entities;
 using UserManagement.WebForms.Common;
 
@@ -15,15 +16,20 @@ namespace UserManagement.WebForms
             _addUser = addUser;
         }
 
-        protected void btnRegister_Click(object sender, EventArgs e)
+        protected void btnRegister_Click(
+            object sender,
+            EventArgs e)
         {
             if (!Page.IsValid)
             {
-                ShowWarning("Please check your input.");
+                ShowToast(
+                    "Please check your input.",
+                    "warning");
+
                 return;
             }
 
-            Execute(() =>
+            try
             {
                 var request = new RegisterUserDto
                 {
@@ -38,9 +44,13 @@ namespace UserManagement.WebForms
                 Session["UserName"] = user.UserName;
 
                 RedirectWithSuccess(
-                      "Users.aspx",
-                      "Your account was created successfully.");
-            });
+                    "Users.aspx",
+                    "Your account was created successfully.");
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+            }
         }
     }
 }

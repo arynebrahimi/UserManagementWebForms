@@ -22,5 +22,22 @@ namespace UserManagement.WebForms
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+        protected global::System.Web.UI.WebControls.Label lblUsername;
+
+        protected global::System.Web.UI.WebControls.TextBox txtFullName;
+
+        protected global::System.Web.UI.WebControls.TextBox txtEmail;
+
+        protected global::System.Web.UI.WebControls.Label lblRole;
+
+        protected global::System.Web.UI.WebControls.Label lblCreatedAt;
+
+        protected global::System.Web.UI.WebControls.Literal litAvatar;
+
+        protected global::System.Web.UI.WebControls.TextBox txtCurrentPassword;
+
+        protected global::System.Web.UI.WebControls.TextBox txtNewPassword;
+
+        protected global::System.Web.UI.WebControls.TextBox txtConfirmPassword;
     }
 }

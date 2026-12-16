@@ -35,8 +35,6 @@ namespace UserManagement.WebForms
         private void LoadDashboard()
         {
             lblWelcome.Text = Server.HtmlEncode(CurrentUserName);
-
-            Execute(() =>
             {
                 bool isAdmin =
                     GetAllLogs.CanView(CurrentUserName);
@@ -67,7 +65,8 @@ namespace UserManagement.WebForms
                 lblTotalUsers.Text = totalUsers.ToString();
                 lblAdmins.Text = adminCount.ToString();
                 lblRegularUsers.Text = regularUsers.ToString();
-            });
+
+            }
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)

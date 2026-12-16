@@ -1,6 +1,7 @@
 ﻿using System;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Exceptions;
 using UserManagement.WebForms.Common;
 
 namespace UserManagement.WebForms
@@ -14,9 +15,20 @@ namespace UserManagement.WebForms
             _authenticateUser = authenticateUser;
         }
 
-        protected void btnLogin_Click(object sender, EventArgs e)
+        protected void btnLogin_Click(
+            object sender,
+            EventArgs e)
         {
-            Execute(() =>
+            if (!Page.IsValid)
+            {
+                ShowToast(
+                    "Please check your input.",
+                    "warning");
+
+                return;
+            }
+
+            try
             {
                 var request = new LoginDto
                 {
@@ -31,9 +43,13 @@ namespace UserManagement.WebForms
                 Session["UserName"] = authUsername;
 
                 RedirectWithSuccess(
-                     "Dashboard.aspx",
-                     "Welcome back! You have logged in successfully.");
-            });
+                    "Dashboard.aspx",
+                    "Welcome back! You have logged in successfully.");
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+            }
         }
     }
 }

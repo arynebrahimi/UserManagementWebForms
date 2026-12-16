@@ -32,43 +32,55 @@ namespace UserManagement.WebForms
             }
 
             if (!IsPostBack)
-                Execute(LoadProfile);
+                LoadProfile();
         }
 
         private void LoadProfile()
         {
-            var profile = GetMyProfileService.Get(CurrentUserName);
+            var profile =
+                GetMyProfileService.Get(CurrentUserName);
 
             if (profile == null)
-                throw new UserManagementException("Profile not found.");
+                throw new InvalidOperationException(
+                    "Profile not found.");
 
             lblUsername.Text =
                 Server.HtmlEncode(profile.UserName);
+
+            lblRole.Text =
+                Server.HtmlEncode(profile.Role);
 
             txtFullName.Text = profile.FullName;
 
             txtEmail.Text = profile.Email;
 
-            lblRole.Text =
-                Server.HtmlEncode(profile.Role);
-
             lblCreatedAt.Text =
                 profile.CreatedAt.ToPersianDate();
 
-            string avatarName =
+            string avatarText =
                 !string.IsNullOrWhiteSpace(profile.FullName)
-                    ? profile.FullName
-                    : profile.UserName;
+                    ? profile.FullName.Substring(0, 1)
+                    : profile.UserName.Substring(0, 1);
 
-            litAvatar.Text = Server.HtmlEncode(
-                avatarName.Substring(0, 1).ToUpperInvariant());
+            litAvatar.Text =
+                Server.HtmlEncode(
+                    avatarText.ToUpperInvariant());
         }
 
         protected void btnUpdateProfile_Click(
             object sender,
             EventArgs e)
         {
-            Execute(() =>
+            if (!Page.IsValid)
+            {
+                ShowToast(
+                    "Please check your input.",
+                    "warning");
+
+                return;
+            }
+
+            try
             {
                 var request = new UpdateMyProfileDto
                 {
@@ -82,14 +94,30 @@ namespace UserManagement.WebForms
 
                 LoadProfile();
 
-            }, "Profile updated successfully.");
+                ShowToast(
+                    "Profile updated successfully.",
+                    "success");
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+            }
         }
 
         protected void btnChangePassword_Click(
             object sender,
             EventArgs e)
         {
-            Execute(() =>
+            if (!Page.IsValid)
+            {
+                ShowToast(
+                    "Please check your input.",
+                    "warning");
+
+                return;
+            }
+
+            try
             {
                 var request = new ChangePasswordDto
                 {
@@ -106,7 +134,14 @@ namespace UserManagement.WebForms
                 txtNewPassword.Text = string.Empty;
                 txtConfirmPassword.Text = string.Empty;
 
-            }, "Password changed successfully.");
+                ShowToast(
+                    "Password changed successfully.",
+                    "success");
+            }
+            catch (UserManagementException ex)
+            {
+                ShowToast(ex.Message, "error");
+            }
         }
     }
 }

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.UI;
-using Unity;
 using UserManagement.WebForms.Controls;
 
 namespace UserManagement.WebForms.Common
@@ -9,48 +8,9 @@ namespace UserManagement.WebForms.Common
     {
         private const string ToastMessageKey = "ToastMessage";
         private const string ToastTypeKey = "ToastType";
-
-        [Dependency]
-        public ErrorHandler ErrorHandler { get; set; }
-
-        protected bool Execute(
-            ApplicationOperation operation,
-            string successMessage = null)
+        protected void ShowToast(string message, string type)
         {
-            bool succeeded = ErrorHandler.Execute(operation);
-
-            if (succeeded)
-            {
-                if (!string.IsNullOrWhiteSpace(successMessage))
-                    ShowSuccess(successMessage);
-            }
-            else
-            {
-                ShowError("An unexpected error occurred.");
-            }
-
-            return succeeded;
-        }
-        protected override void OnLoad(EventArgs e)
-        {
-            GetToastControl()?.Hide();
-
-            base.OnLoad(e);
-        }
-
-        protected void ShowSuccess(string message)
-        {
-            GetToastControl()?.ShowSuccess(message);
-        }
-
-        protected void ShowError(string message)
-        {
-            GetToastControl()?.ShowError(message);
-        }
-
-        protected void ShowWarning(string message)
-        {
-            GetToastControl()?.ShowWarning(message);
+            GetToastControl()?.ShowToast(message, type);
         }
 
         protected void RedirectWithSuccess(
@@ -75,7 +35,6 @@ namespace UserManagement.WebForms.Common
             Context.ApplicationInstance.CompleteRequest();
         }
 
-
         protected override void OnPreRender(EventArgs e)
         {
             base.OnPreRender(e);
@@ -83,8 +42,11 @@ namespace UserManagement.WebForms.Common
             if (Response.IsRequestBeingRedirected)
                 return;
 
-            string message = Session[ToastMessageKey] as string;
-            string type = Session[ToastTypeKey] as string;
+            string message =
+                Session[ToastMessageKey] as string;
+
+            string type =
+                Session[ToastTypeKey] as string;
 
             if (string.IsNullOrWhiteSpace(message))
                 return;
@@ -95,19 +57,18 @@ namespace UserManagement.WebForms.Common
             switch (type)
             {
                 case "Success":
-                    ShowSuccess(message);
+                    ShowToast(message, "success");
                     break;
 
                 case "Error":
-                    ShowError(message);
+                    ShowToast(message, "error");
                     break;
 
                 case "Warning":
-                    ShowWarning(message);
+                    ShowToast(message, "warning");
                     break;
             }
         }
-
 
         private ToastControl GetToastControl()
         {
@@ -127,7 +88,8 @@ namespace UserManagement.WebForms.Common
 
             foreach (Control child in root.Controls)
             {
-                Control result = FindControlRecursive(child, id);
+                Control result =
+                    FindControlRecursive(child, id);
 
                 if (result != null)
                     return result;

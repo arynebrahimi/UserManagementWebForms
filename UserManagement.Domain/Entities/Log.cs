@@ -6,6 +6,8 @@ namespace UserManagement.Domain.Entities
     {
         public int Id { get; set; }
 
+        public Guid? FallbackId { get; set; }
+
         public string Level { get; set; }
 
         public string Message { get; set; }
@@ -19,5 +21,8 @@ namespace UserManagement.Domain.Entities
         public string UserName { get; set; }
 
         public DateTime CreatedAt { get; set; }
+        public string LoggingExceptionType { get; set; }
+        public string LoggingExceptionMessage { get; set; }
+        public string LoggingStackTrace { get; set; }
     }
 }
