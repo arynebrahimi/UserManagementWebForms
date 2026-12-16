@@ -80,6 +80,9 @@ namespace UserManagement.WebForms.Common
 
                 foreach (string record in records)
                 {
+                    if (string.IsNullOrWhiteSpace(record))
+                        continue;
+
                     Log log = ParseRecord(record);
 
                     _logService.Write(log);
@@ -88,6 +91,7 @@ namespace UserManagement.WebForms.Common
                 File.Delete(filePath);
             }
         }
+
 
         private Log ParseRecord(string record)
         {

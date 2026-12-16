@@ -295,6 +295,7 @@
     </Compile>
     <Compile Include="Common\ErrorHandler.cs" />
     <Compile Include="Common\FallbackLogProcessor.cs" />
+    <Compile Include="Common\FallbackLogTimer.cs" />
     <Compile Include="Common\FallBackLogWriter.cs" />
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
