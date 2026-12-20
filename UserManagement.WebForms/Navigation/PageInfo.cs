@@ -25,12 +25,6 @@ namespace UserManagement.WebForms.Navigation
         public static readonly PageInfoModel Profile =
             new PageInfoModel(Glossary.Profile, BaseUrl + "Profile.aspx");
 
-        public static readonly PageInfoModel About =
-            new PageInfoModel(Glossary.About, BaseUrl + "About.aspx");
-
-        public static readonly PageInfoModel Contact =
-            new PageInfoModel(Glossary.Contact, BaseUrl + "Contact.aspx");
-
         public static readonly PageInfoModel Error =
             new PageInfoModel(Glossary.Error, BaseUrl + "ErrorPage.aspx");
     }

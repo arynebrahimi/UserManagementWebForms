@@ -10,10 +10,6 @@
         public const string Profile = "Profile";
         public const string EditUser = "Edit User";
         public const string Logs = "Logs";
-        public const string About = "About";
         public const string Error = "Error";
-        public const string Contact = "Contact";
-
-
     }
 }
