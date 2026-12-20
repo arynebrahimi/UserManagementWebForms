@@ -6,14 +6,10 @@ namespace UserManagement.WebForms.Navigation
         public string Url { get; set; }
         public string Description { get; set; }
 
-        public PageInfoModel() { }
-
-        public PageInfoModel(string url)
-        {
-            Url = url;
-        }
-
-        public PageInfoModel(string title, string url, string description = null)
+        public PageInfoModel(
+            string title,
+            string url,
+            string description = null)
         {
             Title = title;
             Url = url;
@@ -22,7 +18,10 @@ namespace UserManagement.WebForms.Navigation
 
         public PageInfoModel Format(params object[] args)
         {
-            return new PageInfoModel(Title, string.Format(Url, args), Description);
+            return new PageInfoModel(
+                Title,
+                string.Format(Url, args),
+                Description);
         }
 
         public static implicit operator string(PageInfoModel page)
