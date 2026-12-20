@@ -367,6 +367,7 @@
     <Compile Include="Logs.aspx.designer.cs">
       <DependentUpon>Logs.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Navigation\Glossary.cs" />
     <Compile Include="Navigation\PageInfo.cs" />
     <Compile Include="Navigation\PageInfoModel.cs" />
     <Compile Include="Navigation\SamplePageInfo.cs" />

@@ -5,33 +5,33 @@ namespace UserManagement.WebForms.Navigation
         private const string BaseUrl = "~/";
 
         public static readonly PageInfoModel Home =
-            new PageInfoModel("Home", BaseUrl + "Home.aspx", "Application home page.");
+            new PageInfoModel(Glossary.Home, BaseUrl + "Home.aspx");
 
         public static readonly PageInfoModel Login =
-            new PageInfoModel("Login", BaseUrl + "Login.aspx", "Sign in to your account.");
+            new PageInfoModel(Glossary.Login, BaseUrl + "Login.aspx");
 
         public static readonly PageInfoModel Register =
-            new PageInfoModel("Register", BaseUrl + "Register.aspx", "Create a new account.");
+            new PageInfoModel(Glossary.Register, BaseUrl + "Register.aspx");
 
         public static readonly PageInfoModel Dashboard =
-            new PageInfoModel("Dashboard", BaseUrl + "Dashboard.aspx", "User dashboard.");
+            new PageInfoModel(Glossary.Dashboard, BaseUrl + "Dashboard.aspx");
 
         public static readonly PageInfoModel Users =
-            new PageInfoModel("Users", BaseUrl + "Users.aspx", "Manage users.");
+            new PageInfoModel(Glossary.Users, BaseUrl + "Users.aspx");
 
         public static readonly PageInfoModel Logs =
-            new PageInfoModel("Logs", BaseUrl + "Logs.aspx", "View system logs.");
+            new PageInfoModel(Glossary.Logs, BaseUrl + "Logs.aspx");
 
         public static readonly PageInfoModel Profile =
-            new PageInfoModel("Profile", BaseUrl + "Profile.aspx", "Manage your profile.");
+            new PageInfoModel(Glossary.Profile, BaseUrl + "Profile.aspx");
 
         public static readonly PageInfoModel About =
-            new PageInfoModel("About", BaseUrl + "About.aspx", "About this application.");
+            new PageInfoModel(Glossary.About, BaseUrl + "About.aspx");
 
         public static readonly PageInfoModel Contact =
-            new PageInfoModel("Contact", BaseUrl + "Contact.aspx", "Contact information.");
+            new PageInfoModel(Glossary.Contact, BaseUrl + "Contact.aspx");
 
         public static readonly PageInfoModel Error =
-            new PageInfoModel("Error", BaseUrl + "ErrorPage.aspx", "Application error page.");
+            new PageInfoModel(Glossary.Error, BaseUrl + "ErrorPage.aspx");
     }
 }
