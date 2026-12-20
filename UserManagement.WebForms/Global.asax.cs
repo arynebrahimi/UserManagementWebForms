@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FluentValidation;
+using System;
 using System.Web;
 using System.Web.Optimization;
 using System.Web.Routing;
@@ -6,17 +7,15 @@ using Unity;
 using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.BaseInfo.Users;
+using UserManagement.Application.DTOs;
 using UserManagement.Application.Interfaces;
+using UserManagement.Application.Validators.Users;
 using UserManagement.Persistence.BaseInfos.Persons;
 using UserManagement.Persistence.BaseInfos.Users;
 using UserManagement.Persistence.Data;
 using UserManagement.Persistence.Services;
 using UserManagement.WebForms.Common;
 using UserManagement.WebForms.DependencyInjection;
-using FluentValidation;
-using UserManagement.Application.DTOs;
-using UserManagement.Application.Validators.Users;
-using System.Web.UI;
 
 namespace UserManagement.WebForms
 {
