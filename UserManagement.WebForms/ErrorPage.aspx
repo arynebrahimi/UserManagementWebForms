@@ -78,7 +78,7 @@
             <asp:HyperLink
                 ID="lnkHome"
                 runat="server"
-                NavigateUrl="~/Login.aspx"
+                NavigateUrl=""
                 CssClass="error-link"
                 Text="Back to Login" />
 

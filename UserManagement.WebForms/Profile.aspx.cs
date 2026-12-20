@@ -5,6 +5,7 @@ using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
@@ -24,9 +25,11 @@ namespace UserManagement.WebForms
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            lnkBack.NavigateUrl = PageInfo.Dashboard.Url;
+
             if (string.IsNullOrWhiteSpace(CurrentUserName))
             {
-                Response.Redirect("Login.aspx", false);
+                Response.Redirect(ResolveUrl(PageInfo.Login.Url), false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }

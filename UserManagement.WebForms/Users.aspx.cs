@@ -7,6 +7,7 @@ using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
@@ -29,11 +30,13 @@ namespace UserManagement.WebForms
 
             if (string.IsNullOrWhiteSpace(username))
             {
-                Response.Redirect("Login.aspx", false);
+                Response.Redirect(ResolveUrl(PageInfo.Login.Url), false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
+            lnkCreate.NavigateUrl = PageInfo.Register.Url;
+            lnkLogs.NavigateUrl = PageInfo.Logs.Url;
             lnkLogs.Visible = GetAllLogs.CanView(username);
 
             if (!IsPostBack)
@@ -136,7 +139,7 @@ namespace UserManagement.WebForms
             Session.Abandon();
 
             RedirectWithSuccess(
-                "Login.aspx",
+                PageInfo.Login.Url,
                 "You have logged out successfully.");
         }
     }

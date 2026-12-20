@@ -20,7 +20,7 @@ namespace UserManagement.WebForms.Common
             Session[ToastMessageKey] = message;
             Session[ToastTypeKey] = "Success";
 
-            Response.Redirect(url, false);
+            Response.Redirect(ResolveUrl(url), false);
             Context.ApplicationInstance.CompleteRequest();
         }
 
@@ -31,7 +31,7 @@ namespace UserManagement.WebForms.Common
             Session[ToastMessageKey] = message;
             Session[ToastTypeKey] = "Error";
 
-            Response.Redirect(url, false);
+            Response.Redirect(ResolveUrl(url), false);
             Context.ApplicationInstance.CompleteRequest();
         }
 

@@ -4,6 +4,7 @@ using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
@@ -23,10 +24,13 @@ namespace UserManagement.WebForms
 
             if (string.IsNullOrWhiteSpace(CurrentUserName))
             {
-                Response.Redirect("Login.aspx", false);
+                Response.Redirect(ResolveUrl(PageInfo.Login.Url), false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
+
+            lnkLogs.NavigateUrl = PageInfo.Logs.Url;
+            lnkManageLogs.NavigateUrl = PageInfo.Logs.Url;
 
             if (!IsPostBack)
                 LoadDashboard();
@@ -74,7 +78,7 @@ namespace UserManagement.WebForms
             Session.Clear();
 
             RedirectWithSuccess(
-                "Login.aspx",
+                PageInfo.Login.Url,
                 "You have logged out successfully.");
         }
     }

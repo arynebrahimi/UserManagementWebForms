@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Dashboard.aspx.cs"
-    Inherits="UserManagement.WebForms.Dashboard" %>
+    Inherits="UserManagement.WebForms.Dashboard"%>
+<%@ Import Namespace="UserManagement.WebForms.Navigation" %>
 
 <%@ Register Src="~/Controls/ToastControl.ascx"
     TagPrefix="uc"
@@ -39,16 +40,16 @@
 
                 <nav class="dashboard-nav">
 
-                    <a href="Dashboard.aspx" class="nav-item active">
+                    <a href="<%= ResolveUrl(PageInfo.Dashboard.Url) %>" class="nav-item active">
                         <span>▦</span>
                         Dashboard
                 </a>
 
-                    <a href="Users.aspx" class="nav-item">
+                    <a href="<%= ResolveUrl(PageInfo.Users.Url) %>" class="nav-item">
                         <span>♙</span>
                         Manage Users
                 </a>
-                    <a href="Profile.aspx" class="nav-item">
+                    <a href="<%= ResolveUrl(PageInfo.Profile.Url) %>" class="nav-item">
                         <span>♙</span>
                         My Profile
 </a>
@@ -56,7 +57,6 @@
                     <asp:HyperLink
                         ID="lnkLogs"
                         runat="server"
-                        NavigateUrl="Logs.aspx"
                         CssClass="nav-item"
                         Visible="false">
                     <span>▤</span>
@@ -217,7 +217,7 @@
 
                     <div class="quick-actions-grid">
 
-                        <a href="Users.aspx" class="quick-action-card">
+                        <a href="<%= ResolveUrl(PageInfo.Users.Url) %>" class="quick-action-card">
 
                             <div class="quick-action-icon">
                                 ♙
@@ -236,8 +236,7 @@
                         <asp:HyperLink
                             ID="lnkManageLogs"
                             runat="server"
-                            NavigateUrl="Logs.aspx"
-                            CssClass="quick-action-card"
+                                CssClass="quick-action-card"
                             Visible="false">
 
                         <div class="quick-action-icon">
@@ -253,7 +252,7 @@
 
                     </asp:HyperLink>
 
-                        <a href="Register.aspx" class="quick-action-card">
+                        <a href="<%= ResolveUrl(PageInfo.Register.Url) %>" class="quick-action-card">
 
                             <div class="quick-action-icon">
                                 +

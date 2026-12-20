@@ -1,19 +1,22 @@
 ﻿using System;
+using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Domain.Entities;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
     public partial class Register : BasePage
     {
-        private readonly IAddUser _addUser;
+        [Dependency]
+        public IAddUser AddUserService { get; set; }
 
-        public Register(IAddUser addUser)
+        protected void Page_Load(object sender, EventArgs e)
         {
-            _addUser = addUser;
+            lnkHome.NavigateUrl = PageInfo.Home.Url;
         }
 
         protected void btnRegister_Click(
@@ -39,12 +42,12 @@ namespace UserManagement.WebForms
                     Email = txtEmail.GetValue()
                 };
 
-                _addUser.Add(request, out User user);
+                AddUserService.Add(request, out User user);
 
                 Session["UserName"] = user.UserName;
 
                 RedirectWithSuccess(
-                    "Users.aspx",
+                    PageInfo.Users.Url,
                     "Your account was created successfully.");
             }
             catch (UserManagementException ex)

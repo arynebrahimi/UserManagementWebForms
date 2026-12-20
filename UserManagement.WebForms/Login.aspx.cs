@@ -1,18 +1,21 @@
 ﻿using System;
+using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
     public partial class Login : BasePage
     {
-        private readonly IAuthenticateUser _authenticateUser;
+        [Dependency]
+        public IAuthenticateUser AuthenticateUser { get; set; }
 
-        public Login(IAuthenticateUser authenticateUser)
+        protected void Page_Load(object sender, EventArgs e)
         {
-            _authenticateUser = authenticateUser;
+            lnkHome.NavigateUrl = PageInfo.Home.Url;
         }
 
         protected void btnLogin_Click(
@@ -36,14 +39,14 @@ namespace UserManagement.WebForms
                     Password = txtPassword.Text
                 };
 
-                _authenticateUser.Authenticate(
+                AuthenticateUser.Authenticate(
                     request,
                     out string authUsername);
 
                 Session["UserName"] = authUsername;
 
                 RedirectWithSuccess(
-                    "Dashboard.aspx",
+                    PageInfo.Dashboard.Url,
                     "Welcome back! You have logged in successfully.");
             }
             catch (UserManagementException ex)

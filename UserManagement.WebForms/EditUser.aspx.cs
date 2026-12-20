@@ -1,23 +1,20 @@
 ﻿using System;
+using Unity;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
     public partial class EditUser : BasePage
     {
-        private readonly IGetUserById _getUserById;
-        private readonly IUpdateUser _updateUser;
+        [Dependency]
+        public IGetUserById GetUserByIdService { get; set; }
 
-        public EditUser(
-            IGetUserById getUserById,
-            IUpdateUser updateUser)
-        {
-            _getUserById = getUserById;
-            _updateUser = updateUser;
-        }
+        [Dependency]
+        public IUpdateUser UpdateUserService { get; set; }
 
         protected override void OnInit(EventArgs e)
         {
@@ -25,7 +22,7 @@ namespace UserManagement.WebForms
 
             if (Session["UserName"] == null)
             {
-                Response.Redirect("Login.aspx", false);
+                Response.Redirect(ResolveUrl(PageInfo.Login.Url), false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
@@ -47,7 +44,7 @@ namespace UserManagement.WebForms
                 return;
             }
 
-            var user = _getUserById.GetById(id);
+            var user = GetUserByIdService.GetById(id);
 
             if (user == null || user.Person == null)
             {
@@ -94,10 +91,10 @@ namespace UserManagement.WebForms
                     Email = txtEmail.GetValue()
                 };
 
-                _updateUser.Update(request);
+                UpdateUserService.Update(request);
 
                 RedirectWithSuccess(
-                    "Users.aspx",
+                    PageInfo.Users.Url,
                     "User updated successfully.");
             }
             catch (UserManagementException ex)
@@ -108,7 +105,7 @@ namespace UserManagement.WebForms
 
         private void RedirectToUsers()
         {
-            Response.Redirect("Users.aspx", false);
+            Response.Redirect(ResolveUrl(PageInfo.Users.Url), false);
             Context.ApplicationInstance.CompleteRequest();
         }
     }

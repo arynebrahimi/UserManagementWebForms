@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using FluentValidation;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
@@ -6,20 +8,22 @@ using UserManagement.Application.Interfaces;
 using UserManagement.Application.Security;
 using UserManagement.Domain.Entities;
 
-
 namespace UserManagement.Application.BaseInfo.Users
 {
     public class AddUser : IAddUser
     {
         private readonly IDb _db;
         private readonly IUsernameExists _usernameExists;
+        private readonly IValidator<RegisterUserDto> _validator;
 
         public AddUser(
             IDb db,
-            IUsernameExists usernameExists)
+            IUsernameExists usernameExists,
+            IValidator<RegisterUserDto> validator)
         {
             _db = db;
             _usernameExists = usernameExists;
+            _validator = validator;
         }
 
         public void Add(RegisterUserDto request, out User user)
@@ -27,13 +31,12 @@ namespace UserManagement.Application.BaseInfo.Users
             if (request == null)
                 throw new ArgumentNullException(nameof(request));
 
-            if (string.IsNullOrWhiteSpace(request.UserName) ||
-                string.IsNullOrWhiteSpace(request.Password) ||
-                string.IsNullOrWhiteSpace(request.FullName) ||
-                string.IsNullOrWhiteSpace(request.Email))
+            var result = _validator.Validate(request);
+
+            if (!result.IsValid)
             {
                 throw new UserManagementException(
-                    "Please fill in all fields.");
+                    result.Errors.First().ErrorMessage);
             }
 
             string username = request.UserName.ToSafeTrim();

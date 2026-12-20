@@ -27,8 +27,7 @@
 
         <h2>System Logs</h2>
 
-        <asp:HyperLink runat="server"
-            NavigateUrl="Users.aspx"
+        <asp:HyperLink ID="lnkBackToUsers" runat="server"
             Text="Back to Users" />
 
         <br />

@@ -13,6 +13,10 @@ using UserManagement.Persistence.Data;
 using UserManagement.Persistence.Services;
 using UserManagement.WebForms.Common;
 using UserManagement.WebForms.DependencyInjection;
+using FluentValidation;
+using UserManagement.Application.DTOs;
+using UserManagement.Application.Validators.Users;
+using System.Web.UI;
 
 namespace UserManagement.WebForms
 {
@@ -34,6 +38,7 @@ namespace UserManagement.WebForms
             container.RegisterType<IUsernameExists, UsernameExists>();
 
             container.RegisterType<IAddUser, AddUser>();
+            container.RegisterType<IValidator<RegisterUserDto>, RegisterUserValidator>();
             container.RegisterType<IUpdateUser, UpdateUser>();
             container.RegisterType<IDeleteUser, DeleteUser>();
 
@@ -51,6 +56,7 @@ namespace UserManagement.WebForms
             container.RegisterType<IGetMyProfile, GetMyProfile>();
             container.RegisterType<IUpdateMyProfile, UpdateMyProfile>();
             container.RegisterType<IChangePassword, ChangePassword>();
+
 
             HttpRuntime.WebObjectActivator =
                 new UnityServiceProvider(container);

@@ -1,10 +1,12 @@
 ﻿using System;
+using Unity;
 using System.Web;
 using System.Web.UI.WebControls;
 using UserManagement.Application.BaseInfo.Logs;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Extensions;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
@@ -12,12 +14,8 @@ namespace UserManagement.WebForms
     {
         private const int PageSize = 10;
 
-        private readonly IGetAllLogs _getAllLogs;
-
-        public Logs(IGetAllLogs getAllLogs)
-        {
-            _getAllLogs = getAllLogs;
-        }
+        [Dependency]
+        public IGetAllLogs GetAllLogsService { get; set; }
 
         private string CurrentUserName =>
             Session["UserName"] as string;
@@ -27,7 +25,7 @@ namespace UserManagement.WebForms
             base.OnInit(e);
 
             if (string.IsNullOrWhiteSpace(CurrentUserName) ||
-                !_getAllLogs.CanView(CurrentUserName))
+                !GetAllLogsService.CanView(CurrentUserName))
             {
                 throw new HttpException(403, "Access denied.");
             }
@@ -35,6 +33,8 @@ namespace UserManagement.WebForms
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            lnkBackToUsers.NavigateUrl = PageInfo.Users.Url;
+
             if (!IsPostBack)
                 LoadLogs();
         }
@@ -49,7 +49,7 @@ namespace UserManagement.WebForms
                 PageSize = PageSize
             };
 
-            int count = _getAllLogs.GetCount(
+            int count = GetAllLogsService.GetCount(
                 CurrentUserName, request);
 
             int totalPages = (int)Math.Ceiling(
@@ -64,7 +64,7 @@ namespace UserManagement.WebForms
 
             gvLogs.VirtualItemCount = count;
 
-            gvLogs.DataSource = _getAllLogs.GetAll(
+            gvLogs.DataSource = GetAllLogsService.GetAll(
                 CurrentUserName, request);
 
             gvLogs.DataBind();

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web;
 using UserManagement.WebForms.Common;
+using UserManagement.WebForms.Navigation;
 
 namespace UserManagement.WebForms
 {
@@ -8,6 +9,7 @@ namespace UserManagement.WebForms
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            lnkHome.NavigateUrl = PageInfo.Login.Url;
             Exception exception = Server.GetLastError();
 
             if (exception == null)

@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Home.aspx.cs"
-    Inherits="UserManagement.WebForms.Home" %>
+    Inherits="UserManagement.WebForms.Home"%>
+<%@ Import Namespace="UserManagement.WebForms.Navigation" %>
 
 <!DOCTYPE html>
 <html>
@@ -47,7 +48,7 @@
 
                 <div class="home-actions">
 
-                    <a href="Login.aspx" class="home-card login-card">
+                    <a href="<%= ResolveUrl(PageInfo.Login.Url) %>" class="home-card login-card">
 
                         <div class="card-icon">
                             <span>→</span>
@@ -66,7 +67,7 @@
 
                     </a>
 
-                    <a href="Register.aspx" class="home-card register-card">
+                    <a href="<%= ResolveUrl(PageInfo.Register.Url) %>" class="home-card register-card">
 
                         <div class="card-icon">
                             <span>+</span>

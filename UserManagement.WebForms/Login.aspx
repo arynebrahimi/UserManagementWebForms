@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" Async="true" AutoEventWireup="true"
     CodeBehind="Login.aspx.cs"
-    Inherits="UserManagement.WebForms.Login" %>
+    Inherits="UserManagement.WebForms.Login"%>
+<%@ Import Namespace="UserManagement.WebForms.Navigation" %>
 
 <%@ Register Src="~/Controls/ToastControl.ascx"
     TagPrefix="uc"
@@ -26,7 +27,6 @@
         <asp:HyperLink
             ID="lnkHome"
             runat="server"
-            NavigateUrl="Home.aspx"
             CssClass="home-button"
             Text="← Back to Home" />
 
@@ -52,7 +52,7 @@
 
         <p>
             Don't have an account?
-        <a href="Register.aspx">Register here</a>
+        <a href="<%= ResolveUrl(PageInfo.Register.Url) %>"><%= PageInfo.Register.Title %></a>
         </p>
 
     </form>

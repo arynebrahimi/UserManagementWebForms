@@ -2,6 +2,8 @@
     CodeBehind="Users.aspx.cs"
     Inherits="UserManagement.WebForms.Users" %>
 
+<%@ Import Namespace="UserManagement.WebForms.Navigation" %>
+
 <%@ Register Src="~/Controls/ToastControl.ascx"
     TagPrefix="uc"
     TagName="ToastControl" %>
@@ -20,8 +22,8 @@
 <body class="users-page">
     <form id="form1" runat="server">
         <uc:ToastControl
-        ID="toastControl"
-        runat="server" />
+            ID="toastControl"
+            runat="server" />
 
         <h2>Users List</h2>
 
@@ -30,14 +32,12 @@
             OnClick="btnLogout_Click" />
 
         <asp:HyperLink ID="lnkCreate" runat="server"
-            NavigateUrl="Register.aspx"
             Text="Add New User" />
         <asp:HyperLink
             ID="lnkLogs"
             runat="server"
-            NavigateUrl="Logs.aspx"
             Text="System Logs"
-            Visible="false"/>
+            Visible="false" />
 
         <br />
         <br />
@@ -95,9 +95,10 @@
                 <asp:TemplateField HeaderText="Actions">
                     <ItemTemplate>
 
-                        <asp:HyperLink runat="server"
+                        <asp:HyperLink
+                            runat="server"
                             Text="Edit"
-                            NavigateUrl='<%# "EditUser.aspx?id=" + Eval("Id") %>' />
+                            NavigateUrl='<%# SamplePageInfo.EditUser.Format(Eval("Id")).Url %>' />
 
                         &nbsp;
 

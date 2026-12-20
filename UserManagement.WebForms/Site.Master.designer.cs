@@ -14,6 +14,11 @@ namespace UserManagement.WebForms
     public partial class SiteMaster
     {
 
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkBrandHome;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkHome;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkAbout;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkContact;
+
         /// <summary>
         /// HeadContent control.
         /// </summary>

@@ -39,5 +39,6 @@ namespace UserManagement.WebForms
         protected global::System.Web.UI.WebControls.TextBox txtNewPassword;
 
         protected global::System.Web.UI.WebControls.TextBox txtConfirmPassword;
+        protected global::System.Web.UI.WebControls.HyperLink lnkBack;
     }
 }
