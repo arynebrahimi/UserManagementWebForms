@@ -1,15 +1,17 @@
 ﻿using System;
 using System.Linq;
 using UserManagement.Application.DTOs;
+using UserManagement.Application.Security;
 using UserManagement.Application.Exceptions;
 using UserManagement.Application.Extensions;
 using UserManagement.Application.Interfaces;
-using UserManagement.Application.Security;
+using FluentValidation;
 
 namespace UserManagement.Application.BaseInfo.Users
 {
     public class AuthenticateUser : IAuthenticateUser
     {
+        private readonly IValidator<LoginDto> _validator;
         private const string HashPrefix = "PBKDF2-SHA256$";
 
         private readonly ISearchUsers _searchUsers;
@@ -17,10 +19,12 @@ namespace UserManagement.Application.BaseInfo.Users
 
         public AuthenticateUser(
             ISearchUsers searchUsers,
-            IDb db)
+            IDb db,
+            IValidator<LoginDto> validator)
         {
             _searchUsers = searchUsers;
             _db = db;
+            _validator = validator;
         }
 
         public bool Authenticate(
@@ -30,11 +34,11 @@ namespace UserManagement.Application.BaseInfo.Users
             if (request == null)
                 throw new ArgumentNullException(nameof(request));
 
-            if (string.IsNullOrWhiteSpace(request.UserName) ||
-                string.IsNullOrWhiteSpace(request.Password))
+            var result = _validator.Validate(request);
+            if (!result.IsValid)
             {
                 throw new UserManagementException(
-                    "Please enter username and password.");
+                    result.Errors.First().ErrorMessage);
             }
 
             string username = request.UserName.ToSafeTrim();

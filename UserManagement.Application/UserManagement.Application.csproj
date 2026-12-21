@@ -86,6 +86,7 @@
     <Compile Include="BaseInfo\Users\UpdateUser.cs" />
     <Compile Include="BaseInfo\Users\UsernameExists.cs" />
     <Compile Include="Security\PasswordHasher.cs" />
+    <Compile Include="Validators\LoginUserValidator.cs" />
     <Compile Include="Validators\RegisterUserValidator.cs" />
   </ItemGroup>
   <ItemGroup>

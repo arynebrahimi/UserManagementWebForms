@@ -11,6 +11,8 @@ namespace UserManagement.WebForms
     public partial class Dashboard : BasePage
     {
         [Dependency]
+        public IGetMyProfile GetMyProfileService { get; set; }
+        [Dependency]
         public IGetAllUsers GetAllUsers { get; set; }
 
         [Dependency]

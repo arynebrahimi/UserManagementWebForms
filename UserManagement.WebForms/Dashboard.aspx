@@ -1,6 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Dashboard.aspx.cs"
-    Inherits="UserManagement.WebForms.Dashboard"%>
+    Inherits="UserManagement.WebForms.Dashboard" %>
+
 <%@ Import Namespace="UserManagement.WebForms.Navigation" %>
 
 <%@ Register Src="~/Controls/ToastControl.ascx"
@@ -36,6 +37,7 @@
                 <div class="sidebar-section-title">
                     MAIN MENU
            
+               
                 </div>
 
                 <nav class="dashboard-nav">
@@ -121,11 +123,13 @@
                         <span class="welcome-tag">USER MANAGEMENT SYSTEM
                     </span>
 
-                        <h1>Welcome back!</h1>
+                        <h1>Welcome back, <%= Server.HtmlEncode(
+                            (Session["FullName"] as string ?? "").Split(' ')[0]) %>!</h1>
 
                         <p>
                             Here's what's happening with your system today.
                    
+                       
                         </p>
                     </div>
 
@@ -222,6 +226,7 @@
                             <div class="quick-action-icon">
                                 ♙
                        
+                           
                             </div>
 
                             <div>
@@ -236,7 +241,7 @@
                         <asp:HyperLink
                             ID="lnkManageLogs"
                             runat="server"
-                                CssClass="quick-action-card"
+                            CssClass="quick-action-card"
                             Visible="false">
 
                         <div class="quick-action-icon">
@@ -257,6 +262,7 @@
                             <div class="quick-action-icon">
                                 +
                        
+                           
                             </div>
 
                             <div>
@@ -280,6 +286,8 @@
                 <footer class="dashboard-footer">
                     USER MANAGEMENT SYSTEM
                
+                   
+
                     <span>Simple · Organized · Efficient</span>
                 </footer>
 

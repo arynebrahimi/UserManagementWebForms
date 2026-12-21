@@ -9,6 +9,7 @@ using UserManagement.Application.BaseInfo.Persons.Interfaces;
 using UserManagement.Application.BaseInfo.Users;
 using UserManagement.Application.DTOs;
 using UserManagement.Application.Interfaces;
+using UserManagement.Application.Validators;
 using UserManagement.Application.Validators.Users;
 using UserManagement.Persistence.BaseInfos.Persons;
 using UserManagement.Persistence.BaseInfos.Users;
@@ -37,7 +38,11 @@ namespace UserManagement.WebForms
             container.RegisterType<IUsernameExists, UsernameExists>();
 
             container.RegisterType<IAddUser, AddUser>();
+            container.RegisterType<IValidator<RegisterUserDto>,RegisterUserValidator>();
+
+            container.RegisterType<IValidator<LoginDto>,LoginUserValidator>();
             container.RegisterType<IValidator<RegisterUserDto>, RegisterUserValidator>();
+
             container.RegisterType<IUpdateUser, UpdateUser>();
             container.RegisterType<IDeleteUser, DeleteUser>();
 

@@ -6,7 +6,7 @@ namespace UserManagement.WebForms.Navigation
 
         public static readonly PageInfoModel EditUser =
             new PageInfoModel(
-                "Edit User",
+                Glossary.EditUser,
                 BaseUrl + "EditUser.aspx?id={0}",
                 "Edit the selected user.");
     }

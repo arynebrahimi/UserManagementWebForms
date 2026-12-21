@@ -11,6 +11,9 @@ namespace UserManagement.WebForms
     public partial class Login : BasePage
     {
         [Dependency]
+        public IGetMyProfile GetMyProfileService { get; set; }
+        
+        [Dependency]
         public IAuthenticateUser AuthenticateUser { get; set; }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -44,6 +47,8 @@ namespace UserManagement.WebForms
                     out string authUsername);
 
                 Session["UserName"] = authUsername;
+                var profile = GetMyProfileService.Get(authUsername);
+                Session["FullName"] = profile.FullName;  
 
                 RedirectWithSuccess(
                     PageInfo.Dashboard.Url,
